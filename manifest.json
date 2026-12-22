@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "DALYRHYMA \u2014 Daily Altar & Sermon Studio",
+  "short_name": "DALYRHYMA",
+  "description": "Lifting up the name of Jesus \u2014 Guided 3-Step Daily Altar, Sermon Studio, Live Transcription, Parallel Bible Engine & Prayer Vault by Pristine Innovationz.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090710",
+  "theme_color": "#130C24",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
