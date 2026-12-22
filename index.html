@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DALYRHYMA" />
   <title>DALYRHYMA — Daily Altar &amp; Sermon Studio</title>
-  <link rel="manifest" href="./manifest.json?v=7" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=7" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=7" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=7" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=7" />
-  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=7" />
+  <link rel="manifest" href="./manifest.json?v=8" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=8" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=8" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=8" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=8" />
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1137,6 +1137,67 @@
         transform: none !important;
       }
     }
+    /* === DALYRHYMA v8.0 Notes-Above-Video Split Ergonomics === */
+    #tab-sermons .editorial-meta-grid {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+    }
+    .notes-composer-panel {
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      border-color: var(--border-gold-strong);
+      background: linear-gradient(180deg, rgba(31, 18, 56, 0.88) 0%, rgba(16, 10, 30, 0.92) 100%);
+    }
+    .notes-composer-panel .panel-head {
+      margin-bottom: 8px;
+    }
+    .notes-tag-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin: 0 0 8px;
+      scrollbar-width: none;
+    }
+    .notes-tag-strip::-webkit-scrollbar { display: none; }
+    .notes-tag-strip .chip {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+    }
+    .notes-video-panel {
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .notes-video-panel .panel-head {
+      margin-bottom: 8px;
+    }
+    .notes-video-panel .yt-frame-wrap {
+      margin-bottom: 8px;
+    }
+    .notes-count-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+    .btn-mic-live {
+      border-color: rgba(251, 113, 133, 0.65);
+      background: rgba(251, 113, 133, 0.18);
+      color: #FECDD3;
+    }
+    @media (max-width: 640px) {
+      #tab-sermons .editorial-title-input { font-size: 1.45rem; padding: 2px 0; }
+      #tab-sermons .editorial-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      #tab-sermons .meta-field input { font-size: 0.78rem; }
+      .notes-composer-panel .textarea { min-height: 54px; padding: 8px 10px; font-size: 0.85rem; }
+      #devotion-notes-input { min-height: 62px; padding: 8px 10px; font-size: 0.85rem; }
+    }
   </style>
 </head>
 <body>
@@ -1309,12 +1370,41 @@
             </div>
           </div>
 
-          <!-- Collapsible YouTube Message Panel -->
-          <div class="panel">
+          <!-- 1. Sermonary Notes Composer (Placed ABOVE YouTube Video so both stay visible) -->
+          <div class="panel notes-composer-panel" id="panel-notes-composer">
+            <div class="panel-head">
+              <div class="panel-title">
+                ✍️ SERMON NOTES
+                <span class="time-badge" id="sermon-clock-badge">00:00</span>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-sm" id="btn-quick-mic" title="Start or stop live transcription">🎙️ Mic</button>
+                <button type="button" class="btn btn-sm" id="btn-quote-from-sermon">✦ Quote Card</button>
+              </div>
+            </div>
+            <div class="notes-tag-strip" id="block-tag-selector">
+              <button type="button" class="chip active" data-tag="Key Point">Key Point</button>
+              <button type="button" class="chip" data-tag="Scripture">Scripture</button>
+              <button type="button" class="chip" data-tag="Rhema">Rhema</button>
+              <button type="button" class="chip" data-tag="Illustration">Illustration</button>
+              <button type="button" class="chip" data-tag="Action Step">Action Step</button>
+              <button type="button" class="chip" data-tag="Transcript">Transcript</button>
+            </div>
+            <div class="row-nowrap">
+              <textarea id="sermon-note-input" class="textarea" style="min-height:58px;" placeholder="Take notes while watching below (e.g. Romans 8:28 auto-links)..."></textarea>
+            </div>
+            <div class="row" style="margin-top:8px;justify-content:space-between;">
+              <span style="font-size:0.71rem;color:var(--dim);">Scripture refs auto-link to Bible Drawer.</span>
+              <button type="button" class="btn btn-sm btn-gold" id="btn-add-block">+ Add Note</button>
+            </div>
+          </div>
+
+          <!-- 2. Collapsible YouTube Message Panel (Directly BELOW Notes Composer) -->
+          <div class="panel notes-video-panel" id="panel-yt-message">
             <div class="panel-head">
               <div class="panel-title">
                 ▶ YOUTUBE MESSAGE
-                <span class="time-badge" id="sermon-clock-badge">00:00</span>
+                <span class="time-badge" id="yt-clock-badge">00:00</span>
               </div>
               <div class="row">
                 <a id="sermon-yt-direct" href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">Open on YouTube ↗</a>
@@ -1358,8 +1448,19 @@
             </div>
           </div>
 
-          <!-- Collapsible Live Pastor & YouTube Transcription Engine -->
-          <div class="panel">
+          <!-- 3. Saved Sermon Note Blocks (Below video so adding notes never pushes video away) -->
+          <div class="panel" id="panel-saved-blocks">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <div class="panel-title">
+                📝 SAVED NOTES
+                <span class="notes-count-badge" id="sermon-block-count">0 notes</span>
+              </div>
+            </div>
+            <div class="block-list" id="sermon-block-list" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- 4. Collapsible Live Pastor & YouTube Transcription Engine -->
+          <div class="panel" id="panel-live-studio">
             <div class="panel-head">
               <div class="panel-title">
                 🎙️ LIVE PASTOR &amp; TRANSCRIPTION STUDIO
@@ -1406,31 +1507,6 @@
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Sermonary Modular Block Composer -->
-          <div class="panel">
-            <div class="panel-head">
-              <div class="panel-title">✍️ SERMONARY MODULAR NOTES</div>
-              <button type="button" class="btn btn-sm" id="btn-quote-from-sermon">✦ Quote Card</button>
-            </div>
-            <div class="chip-row" id="block-tag-selector">
-              <button type="button" class="chip active" data-tag="Key Point">Key Point</button>
-              <button type="button" class="chip" data-tag="Scripture">Scripture</button>
-              <button type="button" class="chip" data-tag="Rhema">Rhema</button>
-              <button type="button" class="chip" data-tag="Illustration">Illustration</button>
-              <button type="button" class="chip" data-tag="Action Step">Action Step</button>
-              <button type="button" class="chip" data-tag="Transcript">Transcript</button>
-            </div>
-            <div class="row-nowrap">
-              <textarea id="sermon-note-input" class="textarea" style="min-height:64px;" placeholder="Write a takeaway, verse (e.g. Romans 8:28), or action step..."></textarea>
-            </div>
-            <div class="row" style="margin-top:8px;justify-content:space-between;">
-              <span style="font-size:0.73rem;color:var(--dim);">Scripture references auto-link to the Parallel Bible Drawer.</span>
-              <button type="button" class="btn btn-gold" id="btn-add-block">+ Add Block</button>
-            </div>
-
-            <div class="block-list" id="sermon-block-list"></div>
           </div>
         </section>
 
@@ -1550,9 +1626,21 @@
             </button>
           </div>
 
-          <!-- STAGE 3: DEVOTION & NOTES -->
+          <!-- STAGE 3: DEVOTION & NOTES (Notes ABOVE Video so both stay visible) -->
           <div class="altar-stage" id="altar-stage-3">
-            <div class="panel">
+            <div class="panel notes-composer-panel">
+              <div class="panel-head">
+                <div class="panel-title">🎙️ DEVOTION NOTES &amp; RHEMA</div>
+                <button type="button" class="btn btn-sm btn-gold" id="btn-devotion-mic">🎙️ Voice Note</button>
+              </div>
+              <textarea id="devotion-notes-input" class="textarea" style="min-height:68px;" placeholder="Capture Rhema takeaways while watching below, or tap Voice Note to transcribe..."></textarea>
+              <div class="row" style="margin-top:8px;justify-content:space-between;">
+                <button type="button" class="btn btn-sm" id="btn-send-devotion-to-sermon">Send to Sermon Studio</button>
+                <button type="button" class="btn btn-sm btn-gold" id="btn-complete-altar">✓ Complete Today's Altar</button>
+              </div>
+            </div>
+
+            <div class="panel notes-video-panel">
               <div class="panel-head">
                 <div class="panel-title">🔥 DEVOTION VIDEO (PHILIP ANTHONY MITCHELL &amp; MORE)</div>
                 <a id="altar-devotion-direct" href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">Open on YouTube ↗</a>
@@ -1568,18 +1656,6 @@
                 <button type="button" class="btn btn-gold" id="btn-load-devotion">Load</button>
               </div>
               <div class="yt-results-list" id="altar-devotion-presets"></div>
-            </div>
-
-            <div class="panel">
-              <div class="panel-head">
-                <div class="panel-title">🎙️ DEVOTION TRANSCRIPTION &amp; RHEMA NOTES</div>
-                <button type="button" class="btn btn-sm btn-gold" id="btn-devotion-mic">🎙️ Voice Note</button>
-              </div>
-              <textarea id="devotion-notes-input" class="textarea" placeholder="Capture Rhema takeaways or tap Voice Note to transcribe as you listen..."></textarea>
-              <div class="row" style="margin-top:8px;justify-content:space-between;">
-                <button type="button" class="btn btn-sm" id="btn-send-devotion-to-sermon">Send to Sermon Studio</button>
-                <button type="button" class="btn btn-gold" id="btn-complete-altar">✓ Complete Today's Altar</button>
-              </div>
             </div>
           </div>
 
@@ -1802,7 +1878,7 @@
 
   <script>
     /* ======================================================================
-       DALYRHYMA v7.0 — STANDALONE PWA ENGINE
+       DALYRHYMA v8.0 — STANDALONE PWA ENGINE
        Pristine Innovationz
        ====================================================================== */
     (() => {
@@ -2083,6 +2159,11 @@
       function renderBlocks() {
         const s = getActiveSermon();
         const container = document.getElementById('sermon-block-list');
+        const cntEl = document.getElementById('sermon-block-count');
+        if (cntEl && s) {
+          const n = (s.blocks || []).length;
+          cntEl.textContent = `${n} ${n === 1 ? 'note' : 'notes'}`;
+        }
         if (!s || !container) return;
         if (!s.blocks.length) {
           container.innerHTML = `<div style="text-align:center;padding:24px;color:var(--dim);font-size:0.84rem;">No blocks yet. Add a Key Point, Scripture, Rhema, or Action Step above.</div>`;
@@ -2180,6 +2261,7 @@
         isTranscribing = true;
         document.getElementById('btn-start-transcribe').style.display = 'none';
         document.getElementById('btn-stop-transcribe').style.display = 'inline-flex';
+        const qmOn = document.getElementById('btn-quick-mic'); if (qmOn) { qmOn.textContent = '⏹ Stop Mic'; qmOn.classList.add('btn-mic-live'); }
         bars?.classList.add('live');
 
         // Start MediaRecorder for downloadable audio & Whisper AI
@@ -2251,6 +2333,7 @@
         if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch (e) {} }
         document.getElementById('btn-start-transcribe').style.display = 'inline-flex';
         document.getElementById('btn-stop-transcribe').style.display = 'none';
+        const qmOff = document.getElementById('btn-quick-mic'); if (qmOff) { qmOff.textContent = '🎙️ Mic'; qmOff.classList.remove('btn-mic-live'); }
         document.getElementById('live-audio-bars')?.classList.remove('live');
         document.getElementById('transcribe-status').textContent = 'Stopped. Ready to stamp into notes.';
       }
@@ -2831,7 +2914,7 @@
 
         // Register Service Worker on HTTPS/localhost
         if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-          navigator.serviceWorker.register('./sw.js?v=7').then(r => r.update?.()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=8').then(r => r.update?.()).catch(() => {});
         }
 
         try {
@@ -2927,7 +3010,7 @@
             } else {
               manualTimerHandle = setInterval(() => {
                 manualSeconds++;
-                document.getElementById('sermon-clock-badge').textContent = formatClock(manualSeconds);
+                const clkTxt = formatClock(manualSeconds); document.getElementById('sermon-clock-badge').textContent = clkTxt; const yc = document.getElementById('yt-clock-badge'); if (yc) yc.textContent = clkTxt;
               }, 1000);
               e.target.textContent = '⏸ Pause Manual Timer';
             }
@@ -2954,6 +3037,10 @@
           // Live Transcription Controls
           document.getElementById('btn-start-transcribe')?.addEventListener('click', startLiveTranscription);
           document.getElementById('btn-stop-transcribe')?.addEventListener('click', stopLiveTranscription);
+          document.getElementById('btn-quick-mic')?.addEventListener('click', () => {
+            if (isTranscribing) stopLiveTranscription();
+            else startLiveTranscription();
+          });
           document.getElementById('btn-simulate-pastor')?.addEventListener('click', simulateLivePastor);
           document.getElementById('btn-whisper-transcribe')?.addEventListener('click', runWhisperTranscription);
           document.getElementById('btn-clear-live')?.addEventListener('click', () => {
@@ -2993,6 +3080,7 @@
             if (!inp.value.trim()) return;
             addSermonBlock(inp.value);
             inp.value = '';
+            toast('Note saved below video.');
           });
           document.getElementById('sermon-block-list')?.addEventListener('click', e => {
             const s = getActiveSermon();

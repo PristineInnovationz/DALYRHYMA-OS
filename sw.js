@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dalyrhyma-v7-shell';
+const CACHE_NAME = 'dalyrhyma-v8-shell';
 const ASSETS = [
   './',
   './index.html',
@@ -25,11 +25,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Only handle same-origin GET requests; never intercept YouTube, Bible API, Fonts, or Whisper calls
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
-  // Network-first so GitHub Pages updates (HTML & icons) appear immediately, offline fallback to cache
   event.respondWith(
     fetch(event.request)
       .then((res) => {
