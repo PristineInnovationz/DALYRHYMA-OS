@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dalyrhyma-v8-shell';
+const CACHE_NAME = 'dalyrhyma-v9-shell';
 const ASSETS = [
   './',
   './index.html',

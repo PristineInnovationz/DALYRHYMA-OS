@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DALYRHYMA" />
   <title>DALYRHYMA — Daily Altar &amp; Sermon Studio</title>
-  <link rel="manifest" href="./manifest.json?v=8" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=8" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=8" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=8" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=8" />
-  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=8" />
+  <link rel="manifest" href="./manifest.json?v=9" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=9" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=9" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=9" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9" />
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1198,6 +1198,240 @@
       .notes-composer-panel .textarea { min-height: 54px; padding: 8px 10px; font-size: 0.85rem; }
       #devotion-notes-input { min-height: 62px; padding: 8px 10px; font-size: 0.85rem; }
     }
+    /* === DALYRHYMA v9.0 HD Bible Audio Reader (PDF + Gemini 3.8 TTS) & AI Sermon Studio === */
+    .tts-dock {
+      position: sticky;
+      top: 62px;
+      z-index: 22;
+      background: linear-gradient(135deg, rgba(33, 18, 62, 0.96) 0%, rgba(12, 8, 24, 0.97) 100%);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .tts-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tts-now-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .tts-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.16);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .tts-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #B8860B 0%, #E6C973 100%);
+      transition: width 0.25s ease;
+    }
+    .tts-controls-grid {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tts-mini-select {
+      background: rgba(9, 7, 16, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--ivory);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.73rem;
+      font-family: var(--font-sans);
+      outline: none;
+      max-width: 165px;
+    }
+    .tts-mini-select:focus { border-color: var(--gold); }
+    .pdf-progress-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+    .pdf-progress-wrap.show { display: block; }
+    .pdf-reader-shell {
+      display: none;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 14px;
+    }
+    .pdf-reader-shell.open { display: block; }
+    .pdf-reader-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pdf-page-view {
+      background: rgba(9, 7, 16, 0.78);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: var(--ivory);
+      max-height: 440px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .pdf-chunk-active {
+      background: rgba(212, 175, 55, 0.18);
+      border-radius: 6px;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+      color: #FFF9E6;
+      padding: 1px 3px;
+    }
+    .pdf-search-hits {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 160px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .pdf-hit-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(25, 16, 46, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--ivory);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .pdf-hit-btn:hover { border-color: var(--gold); }
+    .ai-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 6px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ai-status-line {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(43, 16, 85, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .ai-status-line.show { display: block; }
+    .inner-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      padding-bottom: 8px;
+    }
+    .inner-tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: rgba(9, 7, 16, 0.55);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inner-tab-btn.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .ai-subpane { display: none; }
+    .ai-subpane.active { display: block; }
+    .ai-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 12px 0 6px;
+    }
+    .ai-bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--ivory);
+    }
+    .ai-bullet-list li { margin-bottom: 5px; }
+    .ai-action-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(9, 7, 16, 0.55);
+      border-left: 3px solid var(--accent-green);
+      margin-bottom: 6px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+    .ai-transcript-view {
+      background: rgba(9, 7, 16, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: var(--ivory);
+      white-space: pre-wrap;
+    }
+    .export-opts-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 8px 0 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(9, 7, 16, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .export-opts-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .export-opts-row input { accent-color: var(--gold); }
+    @media (max-width: 640px) {
+      .tts-dock { top: 56px; padding: 10px 11px; }
+      .pdf-page-view { padding: 14px; font-size: 1.06rem; }
+      .tts-mini-select { max-width: 138px; font-size: 0.7rem; }
+    }
   </style>
 </head>
 <body>
@@ -1427,11 +1661,22 @@
                 </div>
               </div>
 
-              <div class="row-nowrap" style="margin-bottom:10px;">
+              <div class="row-nowrap" style="margin-bottom:8px;">
                 <input type="text" id="sermon-yt-url" class="input" placeholder="Paste YouTube URL or Video ID..." />
                 <button type="button" class="btn" id="btn-paste-yt">Paste</button>
                 <button type="button" class="btn btn-gold" id="btn-load-yt">Load</button>
               </div>
+
+              <div class="ai-strip">
+                <div style="font-size:0.74rem;color:var(--muted);">
+                  <strong style="color:var(--gold-light);">Gemini AI Study:</strong> Transcribe &amp; summarize in background while you take notes above.
+                </div>
+                <div class="row">
+                  <button type="button" class="btn btn-sm btn-gold" id="btn-ai-yt-transcribe">✦ AI Transcribe &amp; Summarize</button>
+                  <button type="button" class="btn btn-sm" id="btn-ai-summarize-text">⚡ Summarize Transcript/Notes</button>
+                </div>
+              </div>
+              <div class="ai-status-line" id="ai-sermon-status"></div>
 
               <div class="row-nowrap">
                 <input type="text" id="sermon-yt-search" class="input" placeholder="Search sermons, Philip Anthony Mitchell, worship..." />
@@ -1445,6 +1690,41 @@
                 <button type="button" class="chip" data-cat="Soaking Worship">Worship</button>
               </div>
               <div class="yt-results-list" id="sermon-yt-results"></div>
+            </div>
+          </div>
+
+          <!-- 2B. AI Sermon Summary & Timestamped Transcript (Separated from My Notes) -->
+          <div class="panel" id="panel-ai-sermon">
+            <div class="panel-head" style="margin-bottom:8px;">
+              <div class="panel-title">
+                ✦ AI SUMMARY &amp; TRANSCRIPT
+                <span class="notes-count-badge" id="ai-sermon-badge">Gemini Ready</span>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-sm" id="btn-export-from-ai">Export Docs / PDF</button>
+                <button type="button" class="btn btn-sm" id="toggle-ai-panel">Hide ▴</button>
+              </div>
+            </div>
+            <div id="ai-panel-body">
+              <div class="inner-tabs">
+                <button type="button" class="inner-tab-btn active" data-ai-tab="summary">✦ AI Summary</button>
+                <button type="button" class="inner-tab-btn" data-ai-tab="transcript">📜 Verbatim Transcript</button>
+              </div>
+              <div class="ai-subpane active" id="ai-subpane-summary">
+                <div id="ai-summary-content" style="font-size:0.84rem;color:var(--dim);">
+                  Load a public YouTube sermon above and tap <strong>✦ AI Transcribe &amp; Summarize</strong> (or paste/record a transcript and tap <strong>⚡ Summarize Transcript/Notes</strong>). Everything saves automatically for Google Docs &amp; PDF export.
+                </div>
+              </div>
+              <div class="ai-subpane" id="ai-subpane-transcript">
+                <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-size:0.72rem;color:var(--muted);">Kept strictly separate from AI summary &amp; your personal notes.</span>
+                  <div class="row">
+                    <button type="button" class="btn btn-sm" id="btn-copy-ai-transcript">Copy</button>
+                    <button type="button" class="btn btn-sm btn-gold" id="btn-ai-transcript-to-notes">+ Stamp to Notes</button>
+                  </div>
+                </div>
+                <div class="ai-transcript-view" id="ai-transcript-content" style="color:var(--dim);">No AI transcript generated for this sermon yet.</div>
+              </div>
             </div>
           </div>
 
@@ -1673,8 +1953,112 @@
           </div>
         </section>
 
-        <!-- ===================== TAB 3: PARALLEL BIBLE ENGINE ===================== -->
+        <!-- ===================== TAB 3: PARALLEL BIBLE ENGINE & HD AUDIO PDF READER ===================== -->
         <section class="tab-pane" id="tab-bible">
+          <!-- Sticky YouVersion-Style HD Audio Dock (Gemini 3.8 TTS + Offline Fallback) -->
+          <div class="tts-dock" id="bible-tts-dock">
+            <div class="tts-dock-top">
+              <div class="tts-now-label" id="tts-now-label">🎧 HD BIBLE AUDIO READY &bull; Gemini 3.8 TTS</div>
+              <span class="notes-count-badge" id="tts-chunk-badge">Idle</span>
+            </div>
+            <div class="tts-controls-grid">
+              <button type="button" class="btn btn-sm btn-gold" id="btn-tts-play">▶ Listen HD</button>
+              <button type="button" class="btn btn-sm" id="btn-tts-pause" style="display:none;">⏸ Pause</button>
+              <button type="button" class="btn btn-sm" id="btn-tts-prev" title="Previous chunk">⏮</button>
+              <button type="button" class="btn btn-sm" id="btn-tts-next" title="Next chunk">⏭</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btn-tts-stop" title="Stop audio">⏹</button>
+              <select id="tts-voice-select" class="tts-mini-select" title="Choose Gemini HD voice">
+                <option value="Gacrux">Gacrux (Mature • Reverent)</option>
+                <option value="Sulafat">Sulafat (Warm • Devotional)</option>
+                <option value="Charon">Charon (Informative • Study)</option>
+                <option value="Orus">Orus (Firm • Prophetic)</option>
+                <option value="Kore">Kore (Firm • Composed F)</option>
+                <option value="Achernar">Achernar (Soft • Psalms)</option>
+                <option value="Enceladus">Enceladus (Breathy • Calm)</option>
+                <option value="Aoede">Aoede (Expressive F)</option>
+                <option value="Algenib">Algenib (Gravelly • Deep)</option>
+                <option value="Iapetus">Iapetus (Clear Narrator)</option>
+                <option value="Achird">Achird (Friendly)</option>
+                <option value="Rasalgethi">Rasalgethi (Informative)</option>
+              </select>
+              <select id="tts-speed-select" class="tts-mini-select" style="max-width:78px;" title="Playback speed">
+                <option value="0.85">0.85×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.15">1.15×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="btn-tts-download" title="Download generated WAV audio">⬇ WAV</button>
+              <button type="button" class="btn btn-sm" id="btn-tts-settings-link" title="Configure Gemini API & voice style">⚙</button>
+            </div>
+            <div class="tts-progress-track">
+              <div class="tts-progress-fill" id="tts-progress-fill"></div>
+            </div>
+            <div class="row" style="justify-content:space-between;font-size:0.72rem;color:var(--muted);">
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="tts-skip-verses" checked style="accent-color:var(--gold);" /> Skip verse numbers
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="tts-add-pauses" checked style="accent-color:var(--gold);" /> Narrator pauses
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="tts-use-browser" style="accent-color:var(--gold);" /> Free offline voice
+              </label>
+            </div>
+          </div>
+
+          <!-- Uploaded Ethiopian Bible & Custom PDF Reader (IndexedDB Offline Vault) -->
+          <div class="panel" id="panel-pdf-bible">
+            <div class="panel-head">
+              <div class="panel-title">📚 UPLOADED BIBLE PDF READER (ETHIOPIAN 81-BOOK &amp; MORE)</div>
+              <label class="btn btn-sm btn-gold">
+                ⬆ Upload Bible PDF
+                <input type="file" id="import-bible-pdf" accept=".pdf,.txt,.md,application/pdf,text/plain" style="display:none;" />
+              </label>
+            </div>
+            <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;">
+              Upload your Ethiopian Bible PDF (or any Scripture PDF/TXT) once — saved locally in IndexedDB with chapter detection, full-text search, bookmark resume, and YouVersion-style <strong>HD audio narration</strong>. (<em>1–3 Meqabyan</em> are indexed distinctly from <em>1–2 Maccabees</em>.)
+            </p>
+            <div id="pdf-book-list"></div>
+            <div class="pdf-progress-wrap" id="pdf-progress-wrap">
+              <div style="font-size:0.74rem;color:var(--gold-light);margin-bottom:4px;" id="pdf-progress-label">Preparing PDF parser...</div>
+              <div class="tts-progress-track" style="margin:0;">
+                <div class="tts-progress-fill" id="pdf-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="pdf-reader-shell" id="pdf-reader-shell">
+              <div class="pdf-reader-nav">
+                <select id="pdf-chapter-select" class="select" style="flex:1;min-width:170px;padding:7px 10px;font-size:0.8rem;">
+                  <option value="1">Jump to Book / Chapter...</option>
+                </select>
+                <div class="row-nowrap">
+                  <button type="button" class="btn btn-sm" id="btn-pdf-prev">← Prev</button>
+                  <input type="number" id="pdf-page-input" class="input" style="width:68px;padding:6px 8px;text-align:center;" min="1" value="1" />
+                  <span style="font-size:0.74rem;color:var(--dim);" id="pdf-page-total">/ 1</span>
+                  <button type="button" class="btn btn-sm" id="btn-pdf-next">Next →</button>
+                </div>
+              </div>
+
+              <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+                <div class="row-nowrap" style="flex:1;min-width:180px;">
+                  <input type="text" id="pdf-search-input" class="input" style="padding:7px 10px;font-size:0.8rem;" placeholder="Search inside uploaded PDF (e.g. Enoch, Meqabyan, Watchers)..." />
+                  <button type="button" class="btn btn-sm" id="btn-pdf-search">Find</button>
+                </div>
+                <div class="row">
+                  <button type="button" class="btn btn-sm" id="btn-pdf-font-minus" title="Smaller text">A-</button>
+                  <button type="button" class="btn btn-sm" id="btn-pdf-font-plus" title="Larger text">A+</button>
+                  <button type="button" class="btn btn-sm btn-gold" id="btn-pdf-read-page">▶ Read This Page</button>
+                  <button type="button" class="btn btn-sm" id="btn-pdf-note-page">+ Note</button>
+                </div>
+              </div>
+
+              <div class="pdf-search-hits" id="pdf-search-hits"></div>
+              <div class="pdf-page-view" id="pdf-page-view">Select an uploaded Bible PDF above to start reading and listening.</div>
+            </div>
+          </div>
+
+          <!-- Parallel Bible Live API Lookup -->
           <div class="panel">
             <div class="panel-head">
               <div class="panel-title">📖 PARALLEL BIBLE ENGINE</div>
@@ -1698,11 +2082,11 @@
 
           <div class="panel">
             <div class="panel-head">
-              <div class="panel-title">🏛️ OFFLINE TRANSLATION VAULT (ETHIOPIAN 81-BOOK / BSB / GNT)</div>
+              <div class="panel-title">🏛️ OFFLINE JSON TRANSLATION VAULT (ETHIOPIAN 81-BOOK / BSB / GNT)</div>
               <button type="button" class="btn btn-sm" id="btn-download-bible-template">⬇ JSON Template</button>
             </div>
             <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;">
-              Import your own JSON Bible files (such as Ethiopian 81-Book Canon including 1 Enoch, Jubilees, and 1–3 Meqabyan—kept distinct from 1–2 Maccabees—or BSB/GNT) to cache offline in IndexedDB.
+              Import structured JSON Bible datasets (for parallel verse-by-verse lookup alongside WEB, KJV, BBE &amp; ASV) to cache offline in IndexedDB.
             </p>
             <div class="row">
               <input type="text" id="import-bible-code" class="input" style="max-width:110px;" placeholder="Code (ETH)" />
@@ -1786,7 +2170,12 @@
         <div class="panel-title">✦ UNIVERSAL EXPORT HUB</div>
         <button type="button" class="btn btn-icon" data-close-modal="modal-export">&times;</button>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+      <div class="export-opts-row">
+        <label><input type="checkbox" id="exp-inc-notes" checked /> My Sermon Notes</label>
+        <label><input type="checkbox" id="exp-inc-summary" checked /> AI Summary &amp; Takeaways</label>
+        <label><input type="checkbox" id="exp-inc-transcript" checked /> Full Transcript</label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
         <button type="button" class="btn" style="flex-direction:column;padding:16px;align-items:flex-start;" id="exp-pdf">
           <strong style="color:var(--gold-light);">PDF Study Guide</strong>
           <span style="font-size:0.72rem;color:var(--muted);">Print-ready royal layout</span>
@@ -1853,6 +2242,42 @@
       </div>
       <div style="display:grid;gap:12px;">
         <div>
+          <label style="font-size:0.74rem;color:var(--gold-light);font-weight:700;">Google Gemini API Key (HD TTS Voices &amp; YouTube Transcribe/Summarize)</label>
+          <input type="password" id="setting-gemini-key" class="input" style="margin-top:4px;" placeholder="AIza..." />
+          <div style="font-size:0.7rem;color:var(--dim);margin-top:3px;">Stored privately on this device &amp; sent only via the <code>x-goog-api-key</code> header.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label style="font-size:0.72rem;color:var(--gold-light);font-weight:700;">Gemini HD TTS Model</label>
+            <select id="setting-tts-model" class="select" style="margin-top:4px;font-size:0.78rem;">
+              <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS (Studio)</option>
+              <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS (Fast/Value)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.72rem;color:var(--gold-light);font-weight:700;">AI Video / Summary Model</label>
+            <select id="setting-text-model" class="select" style="margin-top:4px;font-size:0.78rem;">
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash (Best)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Fast)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.72rem;color:var(--gold-light);font-weight:700;">Narration Style (<code>speech_metadata.style</code>)</label>
+          <select id="setting-tts-style-preset" class="select" style="margin-top:4px;font-size:0.78rem;">
+            <option value="Warm, reverent, unhurried Bible narrator">Reverent &amp; Unhurried Bible Narrator</option>
+            <option value="Clear, calm, articulate study reader">Clear Study-Bible Reader</option>
+            <option value="Gentle, meditative, peaceful cadence">Gentle &amp; Meditative (Psalms/Soaking)</option>
+            <option value="Bold, dignified, authoritative reading">Bold &amp; Prophetic Authority</option>
+            <option value="Warm, sincere, heartfelt devotional tone">Warm Devotional Tone</option>
+          </select>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm" id="btn-test-tts-voice">🔊 Preview Selected Voice</button>
+            <span style="font-size:0.7rem;color:var(--dim);" id="tts-preview-status"></span>
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(212,175,55,0.16);margin:2px 0;" />
+        <div>
           <label style="font-size:0.74rem;color:var(--gold-light);font-weight:700;">Optional YouTube Data API v3 Key (Live Search)</label>
           <input type="password" id="setting-yt-key" class="input" style="margin-top:4px;" placeholder="AIza..." />
         </div>
@@ -1860,7 +2285,7 @@
           <label style="font-size:0.74rem;color:var(--gold-light);font-weight:700;">Optional OpenAI Whisper API Key (Studio Audio Transcription)</label>
           <input type="password" id="setting-openai-key" class="input" style="margin-top:4px;" placeholder="sk-..." />
         </div>
-        <button type="button" class="btn btn-gold" id="btn-save-settings">Save API Keys</button>
+        <button type="button" class="btn btn-gold" id="btn-save-settings">Save Settings &amp; API Keys</button>
         <hr style="border:none;border-top:1px solid var(--border-gold);margin:4px 0;" />
         <button type="button" class="btn" id="btn-replay-intro">✦ Replay Loading Intro</button>
         <div class="row">
@@ -1878,7 +2303,7 @@
 
   <script>
     /* ======================================================================
-       DALYRHYMA v8.0 — STANDALONE PWA ENGINE
+       DALYRHYMA v9.0 — STANDALONE PWA ENGINE
        Pristine Innovationz
        ====================================================================== */
     (() => {
@@ -1984,7 +2409,17 @@
         acts: { a: '', c: '', t: '', s: '' },
         activationsDone: {},
         fridayReflection: '',
-        settings: { ytApiKey: '', openaiApiKey: '' }
+        pdfBookmarks: {},
+        activePdfId: '',
+        settings: {
+          geminiApiKey: '',
+          geminiTtsModel: 'gemini-3.8-flash-tts',
+          geminiTextModel: 'gemini-3.8-flash',
+          geminiVoice: 'Gacrux',
+          geminiTtsStyle: 'Warm, reverent, unhurried Bible narrator',
+          ytApiKey: '',
+          openaiApiKey: ''
+        }
       };
 
       let appState = loadState();
@@ -2022,7 +2457,10 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            return Object.assign({}, DEFAULT_STATE, parsed);
+            const merged = Object.assign({}, DEFAULT_STATE, parsed);
+            merged.settings = Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {});
+            merged.pdfBookmarks = Object.assign({}, parsed.pdfBookmarks || {});
+            return merged;
           }
         } catch (e) {}
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2137,6 +2575,7 @@
 
         loadSermonVideo(s.youtubeId || 'M7lc1UVf-VE', false);
         renderBlocks();
+        renderAiSermonPanel();
         renderSidebarSermons();
         renderSeasonInsight();
       }
@@ -2518,37 +2957,38 @@
       const BibleDB = {
         open() {
           return new Promise((res, rej) => {
-            const req = indexedDB.open('DalyrhymaBibleDB_v5', 1);
+            const req = indexedDB.open('DalyrhymaBibleDB_v5', 2);
             req.onupgradeneeded = e => {
               const db = e.target.result;
               if (!db.objectStoreNames.contains('translations')) db.createObjectStore('translations', { keyPath: 'id' });
+              if (!db.objectStoreNames.contains('pdf_books')) db.createObjectStore('pdf_books', { keyPath: 'id' });
             };
             req.onsuccess = () => res(req.result);
             req.onerror = () => rej(req.error);
           });
         },
-        async getAll() {
+        async getAll(store = 'translations') {
           const db = await this.open();
           return new Promise((res, rej) => {
-            const req = db.transaction('translations', 'readonly').objectStore('translations').getAll();
+            const req = db.transaction(store, 'readonly').objectStore(store).getAll();
             req.onsuccess = () => res(req.result || []);
             req.onerror = () => rej(req.error);
           });
         },
-        async save(rec) {
+        async save(rec, store = 'translations') {
           const db = await this.open();
           return new Promise((res, rej) => {
-            const tx = db.transaction('translations', 'readwrite');
-            tx.objectStore('translations').put(rec);
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).put(rec);
             tx.oncomplete = () => res(true);
             tx.onerror = () => rej(tx.error);
           });
         },
-        async remove(id) {
+        async remove(id, store = 'translations') {
           const db = await this.open();
           return new Promise((res, rej) => {
-            const tx = db.transaction('translations', 'readwrite');
-            tx.objectStore('translations').delete(id);
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(id);
             tx.oncomplete = () => res(true);
             tx.onerror = () => rej(tx.error);
           });
@@ -2635,6 +3075,7 @@
                 <p class="verse-text">${esc(text)}</p>
               </div>
               ${found ? `<div class="row" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-sm" data-listen-verse-ref="${esc(outRef)} (${esc(t.shortCode)})" data-listen-verse-text="${esc(text)}">🔊 Listen HD</button>
                 <button type="button" class="btn btn-sm btn-gold" data-insert-scripture="${esc(outRef)} (${esc(t.shortCode)}) — &quot;${esc(text)}&quot;">✦ Insert into Notes</button>
               </div>` : ''}
             </div>
@@ -2714,8 +3155,720 @@
         }
       }
 
+      /* ===================== v9.0 PDF BIBLE VAULT & HD GEMINI 3.8 TTS READER ===================== */
+      let pdfBooks = [];
+      let activePdfBook = null;
+      let activePdfPage = 1;
+      let pdfFontRem = 1.16;
+
+      // TTS playback state
+      const ttsAudioCache = new Map(); // cacheKey -> { blob, url, pcmData?, sampleRate? }
+      let ttsAudioEl = new Audio();
+      let ttsQueue = [];       // [{ textRaw, textClean, startIdx }]
+      let ttsIndex = 0;
+      let ttsLabel = '';
+      let ttsSourceMode = '';  // 'pdf' | 'verse'
+      let ttsPlaying = false;
+      let ttsPaused = false;
+      let ttsSessionId = 0;
+      let ttsActiveWavBlobs = [];
+
+      const ETH_AND_CANON_BOOKS = [
+        '1 Enoch', '2 Enoch', 'Book of Enoch', 'Jubilees', 'Book of Jubilees',
+        '1 Meqabyan', '2 Meqabyan', '3 Meqabyan', 'First Meqabyan', 'Second Meqabyan', 'Third Meqabyan',
+        '1 Maccabees', '2 Maccabees', 'Sirach', 'Ecclesiasticus', 'Wisdom of Solomon',
+        'Tobit', 'Judith', 'Baruch', '4 Baruch', 'Rest of Baruch', '1 Esdras', '2 Esdras', 'Prayer of Manasseh',
+        'Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 'Judges', 'Ruth',
+        '1 Samuel', '2 Samuel', '1 Kings', '2 Kings', '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther',
+        'Job', 'Psalms', 'Psalm', 'Proverbs', 'Ecclesiastes', 'Song of Solomon', 'Isaiah', 'Jeremiah',
+        'Lamentations', 'Ezekiel', 'Daniel', 'Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum',
+        'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi',
+        'Matthew', 'Mark', 'Luke', 'John', 'Acts', 'Romans', '1 Corinthians', '2 Corinthians',
+        'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians',
+        '1 Timothy', '2 Timothy', 'Titus', 'Philemon', 'Hebrews', 'James', '1 Peter', '2 Peter',
+        '1 John', '2 John', '3 John', 'Jude', 'Revelation'
+      ];
+      const BOOK_HEADING_RE = new RegExp('^\\s*(?:THE\\s+BOOK\\s+OF\\s+)?(' + ETH_AND_CANON_BOOKS.map(b => b.replace(/\s+/g, '\\s+')).join('|') + ')(?:\\s+(?:CHAPTER|CH\\.?)?\\s*\\d{1,3})?\\s*$', 'i');
+
+      function loadPdfJs() {
+        return new Promise((resolve, reject) => {
+          if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+          const sc = document.createElement('script');
+          sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          sc.async = true;
+          sc.onload = () => {
+            if (!window.pdfjsLib) { reject(new Error('PDF.js failed to initialize.')); return; }
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            resolve(window.pdfjsLib);
+          };
+          sc.onerror = () => reject(new Error('Could not load PDF.js from CDN (check internet connection).'));
+          document.head.appendChild(sc);
+        });
+      }
+
+      function detectChaptersFromPages(pages) {
+        const chapters = [];
+        let lastTitle = '';
+        for (let i = 0; i < pages.length; i++) {
+          const lines = (pages[i] || '').split(/\n/).map(l => l.trim()).filter(Boolean).slice(0, 12);
+          for (const line of lines) {
+            if (line.length > 52) continue;
+            if (BOOK_HEADING_RE.test(line) || /^(?:CHAPTER|Chapter|PSALM|Psalm)\s+\d{1,3}\b/.test(line)) {
+              const clean = line.replace(/\s+/g, ' ').trim();
+              if (clean !== lastTitle) {
+                chapters.push({ title: clean, page: i + 1 });
+                lastTitle = clean;
+                break;
+              }
+            }
+          }
+        }
+        return chapters;
+      }
+
+      async function handleBiblePdfUpload(file) {
+        if (!file) return;
+        const wrap = document.getElementById('pdf-progress-wrap');
+        const label = document.getElementById('pdf-progress-label');
+        const fill = document.getElementById('pdf-progress-fill');
+        wrap?.classList.add('show');
+        if (fill) fill.style.width = '4%';
+        if (label) label.textContent = 'Reading file...';
+
+        try {
+          let pages = [];
+          const lowerName = (file.name || '').toLowerCase();
+
+          if (lowerName.endsWith('.txt') || lowerName.endsWith('.md')) {
+            const raw = await file.text();
+            // Chunk plain text into ~2,200 char reading pages on paragraph breaks
+            const paras = raw.split(/\n\s*\n+/);
+            let cur = '';
+            for (const p of paras) {
+              if ((cur + '\n\n' + p).length > 2200 && cur.trim()) {
+                pages.push(cur.trim());
+                cur = p;
+              } else {
+                cur = cur ? cur + '\n\n' + p : p;
+              }
+            }
+            if (cur.trim()) pages.push(cur.trim());
+            if (fill) fill.style.width = '90%';
+          } else {
+            if (label) label.textContent = 'Loading PDF reader engine...';
+            const pdfjs = await loadPdfJs();
+            const buf = await file.arrayBuffer();
+            const pdfDoc = await pdfjs.getDocument({ data: buf }).promise;
+            const total = pdfDoc.numPages;
+
+            for (let pNum = 1; pNum <= total; pNum++) {
+              const page = await pdfDoc.getPage(pNum);
+              const content = await page.getTextContent();
+              let lastY = null;
+              let out = '';
+              for (const item of content.items) {
+                const str = item.str || '';
+                const y = item.transform ? item.transform[5] : null;
+                if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+                  out += '\n';
+                } else if (out && !out.endsWith(' ') && !out.endsWith('\n')) {
+                  out += ' ';
+                }
+                out += str;
+                if (y !== null) lastY = y;
+              }
+              pages.push(out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim());
+              if (pNum % 5 === 0 || pNum === total) {
+                const pct = Math.round((pNum / total) * 95);
+                if (fill) fill.style.width = pct + '%';
+                if (label) label.textContent = `Extracting page ${pNum} of ${total}...`;
+                await new Promise(r => setTimeout(r, 0));
+              }
+            }
+          }
+
+          if (!pages.some(Boolean)) {
+            toast('No selectable text found (this PDF may be scanned images).');
+            wrap?.classList.remove('show');
+            return;
+          }
+
+          const chapters = detectChaptersFromPages(pages);
+          const rec = {
+            id: 'pdf-' + Date.now(),
+            title: file.name.replace(/\.(pdf|txt|md)$/i, ''),
+            fileName: file.name,
+            totalPages: pages.length,
+            pages,
+            chapters,
+            uploadedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          };
+          await BibleDB.save(rec, 'pdf_books');
+          pdfBooks = await BibleDB.getAll('pdf_books');
+          if (fill) fill.style.width = '100%';
+          if (label) label.textContent = `Saved "${rec.title}" (${rec.totalPages} pages, ${chapters.length} headings) offline!`;
+          openPdfBook(rec.id, 1);
+          renderPdfBookList();
+          toast(`Uploaded "${rec.title}" to offline Bible Vault!`);
+          setTimeout(() => wrap?.classList.remove('show'), 2200);
+        } catch (err) {
+          wrap?.classList.remove('show');
+          toast(err?.message || 'Could not parse PDF file.');
+        }
+      }
+
+      function renderPdfBookList() {
+        const el = document.getElementById('pdf-book-list');
+        if (!el) return;
+        if (!pdfBooks.length) {
+          el.innerHTML = `<div style="font-size:0.76rem;color:var(--dim);padding:6px 0;">No Bible PDFs uploaded yet. Tap <strong>⬆ Upload Bible PDF</strong> to add the Ethiopian Bible or any study PDF.</div>`;
+          return;
+        }
+        el.innerHTML = pdfBooks.map(b => {
+          const isOpen = activePdfBook && activePdfBook.id === b.id;
+          const bm = appState.pdfBookmarks?.[b.id] || 1;
+          return `
+            <div class="yt-result-card" style="margin-bottom:6px;${isOpen ? 'border-color:var(--gold);background:rgba(212,175,55,0.09);' : ''}">
+              <div class="yt-result-info">
+                <div class="yt-result-title">${esc(b.title)}</div>
+                <div class="yt-result-sub">${b.totalPages} pages &bull; ${(b.chapters || []).length} headings &bull; Bookmark: p.${bm}</div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-sm btn-gold" data-open-pdf="${esc(b.id)}">${isOpen ? 'Reading' : 'Open'}</button>
+                <button type="button" class="btn btn-sm btn-danger" data-del-pdf="${esc(b.id)}">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openPdfBook(id, pageOverride) {
+        const found = pdfBooks.find(b => b.id === id);
+        if (!found) return;
+        activePdfBook = found;
+        appState.activePdfId = id;
+        const savedPage = appState.pdfBookmarks?.[id] || 1;
+        activePdfPage = Math.max(1, Math.min(found.totalPages, pageOverride || savedPage));
+        saveState();
+
+        const shell = document.getElementById('pdf-reader-shell');
+        shell?.classList.add('open');
+
+        const chSel = document.getElementById('pdf-chapter-select');
+        if (chSel) {
+          const chs = found.chapters || [];
+          chSel.innerHTML = chs.length
+            ? `<option value="">Jump to Book / Chapter (${chs.length})...</option>` + chs.map(c => `<option value="${c.page}">${esc(c.title)} (p.${c.page})</option>`).join('')
+            : `<option value="1">Page 1 (No chapter headings detected)</option>`;
+        }
+        renderPdfPage(activePdfPage);
+        renderPdfBookList();
+      }
+
+      function renderPdfPage(pageNum, highlightChunkText = '') {
+        if (!activePdfBook) return;
+        activePdfPage = Math.max(1, Math.min(activePdfBook.totalPages, pageNum));
+        appState.pdfBookmarks = appState.pdfBookmarks || {};
+        appState.pdfBookmarks[activePdfBook.id] = activePdfPage;
+        saveState();
+
+        const inp = document.getElementById('pdf-page-input');
+        const tot = document.getElementById('pdf-page-total');
+        const view = document.getElementById('pdf-page-view');
+        if (inp) inp.value = activePdfPage;
+        if (tot) tot.textContent = `/ ${activePdfBook.totalPages}`;
+        if (!view) return;
+
+        view.style.fontSize = pdfFontRem + 'rem';
+        const rawText = activePdfBook.pages[activePdfPage - 1] || '(Blank page)';
+        if (highlightChunkText && rawText.includes(highlightChunkText.slice(0, 40))) {
+          const needle = highlightChunkText.slice(0, 40);
+          const pos = rawText.indexOf(needle);
+          const endPos = Math.min(rawText.length, pos + highlightChunkText.length);
+          view.innerHTML = esc(rawText.slice(0, pos))
+            + `<span class="pdf-chunk-active">${esc(rawText.slice(pos, endPos))}</span>`
+            + esc(rawText.slice(endPos));
+          view.querySelector('.pdf-chunk-active')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          view.textContent = rawText;
+        }
+      }
+
+      function searchInsidePdf(query) {
+        const box = document.getElementById('pdf-search-hits');
+        if (!box || !activePdfBook) return;
+        const q = (query || '').trim().toLowerCase();
+        if (!q) { box.innerHTML = ''; return; }
+        const hits = [];
+        for (let i = 0; i < activePdfBook.pages.length && hits.length < 20; i++) {
+          const txt = activePdfBook.pages[i] || '';
+          const pos = txt.toLowerCase().indexOf(q);
+          if (pos !== -1) {
+            const snippet = txt.slice(Math.max(0, pos - 40), Math.min(txt.length, pos + 110)).replace(/\n+/g, ' ');
+            hits.push({ page: i + 1, snippet });
+          }
+        }
+        box.innerHTML = hits.length
+          ? hits.map(h => `<button type="button" class="pdf-hit-btn" data-jump-pdf-page="${h.page}"><strong style="color:var(--gold-light);">Page ${h.page}:</strong> ...${esc(h.snippet)}...</button>`).join('')
+          : `<div style="font-size:0.76rem;color:var(--dim);padding:4px;">No matches found for "${esc(query)}".</div>`;
+      }
+
+      /* ---- TTS Text Cleaning, Chunking & Gemini 3.8 Audio Decoding ---- */
+      function prepareTextForTts(rawText) {
+        let t = String(rawText || '').replace(/\r/g, '').trim();
+        const skipNums = document.getElementById('tts-skip-verses')?.checked ?? true;
+        const addPauses = document.getElementById('tts-add-pauses')?.checked ?? true;
+        if (skipNums) {
+          // Skip bracketed/standalone verse numbers like [1], (14), or leading line digits "12 In the beginning"
+          t = t.replace(/\[\s*\d{1,3}\s*\]/g, ' ');
+          t = t.replace(/(^|[\n.!?:"'\u201d])\s*\d{1,3}(?=\s+[A-Z"\u201c‘'])/g, '$1 ');
+        }
+        if (addPauses) {
+          t = t.replace(/\n\s*\n+/g, ' <short pause> ');
+        }
+        return t.replace(/[ \t]+/g, ' ').replace(/\n+/g, ' ').trim();
+      }
+
+      function splitIntoTtsChunks(rawText, maxChars = 820) {
+        const cleanRaw = String(rawText || '').replace(/\r/g, '').trim();
+        if (!cleanRaw) return [];
+        const sentences = cleanRaw.match(/[^.!?\n]+[.!?\n]+|[^.!?\n]+$/g) || [cleanRaw];
+        const chunks = [];
+        let buf = '';
+        for (const s of sentences) {
+          const piece = s.trim();
+          if (!piece) continue;
+          if ((buf + ' ' + piece).length > maxChars && buf) {
+            chunks.push({ textRaw: buf.trim(), textClean: prepareTextForTts(buf.trim()) });
+            buf = piece;
+          } else {
+            buf = buf ? buf + ' ' + piece : piece;
+          }
+        }
+        if (buf.trim()) {
+          chunks.push({ textRaw: buf.trim(), textClean: prepareTextForTts(buf.trim()) });
+        }
+        return chunks.filter(c => c.textClean.length > 0);
+      }
+
+      function base64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function pcm16ToWavBytes(pcmBytes, sampleRate = 24000, channels = 1) {
+        const header = new ArrayBuffer(44);
+        const view = new DataView(header);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + pcmBytes.length, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, channels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * channels * 2, true);
+        view.setUint16(32, channels * 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, pcmBytes.length, true);
+        const merged = new Uint8Array(44 + pcmBytes.length);
+        merged.set(new Uint8Array(header), 0);
+        merged.set(pcmBytes, 44);
+        return merged;
+      }
+
+      function wrapGeminiAudioBlob(b64, mimeType) {
+        const bytes = base64ToBytes(b64);
+        const isRiff = bytes.length > 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+        if (isRiff) {
+          return { blob: new Blob([bytes], { type: 'audio/wav' }), bytes };
+        }
+        const m = String(mimeType || '').toLowerCase();
+        if (m.includes('mp3') || m.includes('mpeg')) {
+          return { blob: new Blob([bytes], { type: 'audio/mpeg' }), bytes };
+        }
+        // Raw 16-bit PCM fallback (default 24 kHz mono)
+        const rateMatch = m.match(/rate=(\d+)/);
+        const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        const wavBytes = pcm16ToWavBytes(bytes, rate, 1);
+        return { blob: new Blob([wavBytes], { type: 'audio/wav' }), bytes: wavBytes };
+      }
+
+      async function fetchGeminiTtsAudio(textClean, voiceOverride) {
+        const key = (appState.settings?.geminiApiKey || '').trim();
+        if (!key) throw new Error('MISSING_GEMINI_KEY');
+        const model = appState.settings?.geminiTtsModel || 'gemini-3.8-flash-tts';
+        const voice = voiceOverride || document.getElementById('tts-voice-select')?.value || appState.settings?.geminiVoice || 'Gacrux';
+        const style = appState.settings?.geminiTtsStyle || 'Warm, reverent, unhurried Bible narrator';
+        const ck = `${model}::${voice}::${style}::${textClean}`;
+        if (ttsAudioCache.has(ck)) return ttsAudioCache.get(ck);
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [{
+              text: textClean,
+              speech_metadata: { style }
+            }]
+          }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: { voice }
+            }
+          }
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `Gemini TTS HTTP ${res.status}`);
+        }
+        const part = data?.candidates?.[0]?.content?.parts?.[0];
+        const inline = part?.inlineData || part?.inline_data;
+        if (!inline?.data) {
+          throw new Error('No audio returned by Gemini TTS.');
+        }
+        const { blob, bytes } = wrapGeminiAudioBlob(inline.data, inline.mimeType || inline.mime_type);
+        const obj = { blob, bytes, url: URL.createObjectURL(blob) };
+        ttsAudioCache.set(ck, obj);
+        return obj;
+      }
+
+      function updateTtsDockUI() {
+        const playBtn = document.getElementById('btn-tts-play');
+        const pauseBtn = document.getElementById('btn-tts-pause');
+        const badge = document.getElementById('tts-chunk-badge');
+        const fill = document.getElementById('tts-progress-fill');
+        const lbl = document.getElementById('tts-now-label');
+        if (playBtn) playBtn.style.display = (ttsPlaying && !ttsPaused) ? 'none' : 'inline-flex';
+        if (pauseBtn) pauseBtn.style.display = (ttsPlaying && !ttsPaused) ? 'inline-flex' : 'none';
+        if (badge) {
+          badge.textContent = ttsQueue.length ? `${Math.min(ttsIndex + 1, ttsQueue.length)} / ${ttsQueue.length}` : 'Idle';
+        }
+        if (fill) {
+          fill.style.width = ttsQueue.length ? `${Math.round(((ttsIndex + (ttsPlaying ? 0.5 : 0)) / ttsQueue.length) * 100)}%` : '0%';
+        }
+        if (lbl && ttsLabel) lbl.textContent = ttsLabel;
+      }
+
+      function stopTtsPlayback() {
+        ttsSessionId++;
+        ttsPlaying = false;
+        ttsPaused = false;
+        try { ttsAudioEl.pause(); ttsAudioEl.currentTime = 0; } catch (e) {}
+        try { window.speechSynthesis?.cancel(); } catch (e) {}
+        updateTtsDockUI();
+      }
+
+      async function playTtsChunkAt(idx, sid) {
+        if (sid !== ttsSessionId) return;
+        if (idx >= ttsQueue.length) {
+          // If reading an uploaded PDF, auto-advance cleanly to the next page!
+          if (ttsSourceMode === 'pdf' && activePdfBook && activePdfPage < activePdfBook.totalPages) {
+            renderPdfPage(activePdfPage + 1);
+            startTtsOnText(activePdfBook.pages[activePdfPage - 1], `${activePdfBook.title} — p.${activePdfPage}`, 'pdf');
+            return;
+          }
+          ttsPlaying = false; ttsPaused = false;
+          document.getElementById('tts-progress-fill').style.width = '100%';
+          document.getElementById('tts-now-label').textContent = '✓ Finished reading.';
+          updateTtsDockUI();
+          return;
+        }
+        ttsIndex = idx;
+        const item = ttsQueue[idx];
+        const useBrowser = document.getElementById('tts-use-browser')?.checked || !(appState.settings?.geminiApiKey || '').trim();
+        const rate = parseFloat(document.getElementById('tts-speed-select')?.value || '1');
+
+        if (ttsSourceMode === 'pdf') renderPdfPage(activePdfPage, item.textRaw);
+        updateTtsDockUI();
+
+        if (useBrowser && window.speechSynthesis) {
+          ttsLabel = `🔊 Device Voice: ${ttsLabel.replace(/^[🎧🔊⏳✓]+\s*[^:]+:\s*/, '')}`;
+          document.getElementById('tts-now-label').textContent = `🔊 Device Voice (${idx + 1}/${ttsQueue.length})`;
+          const utter = new SpeechSynthesisUtterance(item.textClean.replace(/<[^>]+>/g, ' '));
+          utter.rate = rate;
+          utter.onend = () => { if (sid === ttsSessionId && ttsPlaying && !ttsPaused) playTtsChunkAt(idx + 1, sid); };
+          utter.onerror = () => { if (sid === ttsSessionId) stopTtsPlayback(); };
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+
+        // Gemini 3.8 HD Voice Path + Background Prefetch!
+        try {
+          document.getElementById('tts-now-label').textContent = `⏳ Generating HD Voice (${idx + 1}/${ttsQueue.length})...`;
+          const audioObj = await fetchGeminiTtsAudio(item.textClean);
+          if (sid !== ttsSessionId) return;
+          ttsActiveWavBlobs[idx] = audioObj.bytes;
+          ttsAudioEl.src = audioObj.url;
+          ttsAudioEl.playbackRate = rate;
+          ttsAudioEl.onended = () => {
+            if (sid === ttsSessionId && ttsPlaying && !ttsPaused) playTtsChunkAt(idx + 1, sid);
+          };
+          await ttsAudioEl.play();
+          document.getElementById('tts-now-label').textContent = `🎧 ${document.getElementById('tts-voice-select')?.value || 'Gacrux'} HD • ${ttsLabel}`;
+          updateTtsDockUI();
+
+          // Quietly prefetch next chunk while current plays for gapless reading!
+          if (idx + 1 < ttsQueue.length) {
+            fetchGeminiTtsAudio(ttsQueue[idx + 1].textClean).catch(() => {});
+          }
+        } catch (err) {
+          if (err.message === 'MISSING_GEMINI_KEY') {
+            toast('Add your Gemini API Key in Settings (⚙) for HD voices — using device voice for now.');
+            document.getElementById('tts-use-browser').checked = true;
+            playTtsChunkAt(idx, sid);
+          } else {
+            toast(`HD TTS Error: ${err.message}`);
+            stopTtsPlayback();
+          }
+        }
+      }
+
+      function startTtsOnText(rawText, label, sourceMode = 'verse') {
+        stopTtsPlayback();
+        const chunks = splitIntoTtsChunks(rawText, 820);
+        if (!chunks.length) { toast('Nothing to read yet.'); return; }
+        ttsQueue = chunks;
+        ttsIndex = 0;
+        ttsLabel = label || 'Scripture Reading';
+        ttsSourceMode = sourceMode;
+        ttsActiveWavBlobs = [];
+        ttsPlaying = true;
+        ttsPaused = false;
+        const sid = ++ttsSessionId;
+        playTtsChunkAt(0, sid);
+      }
+
+      function stitchAndDownloadWav() {
+        const valid = ttsActiveWavBlobs.filter(Boolean);
+        if (!valid.length) { toast('Play with Gemini HD Voice first to download audio.'); return; }
+        // Concatenate PCM payloads if all chunks are RIFF WAV (skip 44-byte header on subsequent chunks)
+        let pcmParts = [];
+        for (const bytes of valid) {
+          if (bytes.length > 44 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+            pcmParts.push(bytes.slice(44));
+          } else {
+            pcmParts.push(bytes);
+          }
+        }
+        const totalLen = pcmParts.reduce((a, b) => a + b.length, 0);
+        const allPcm = new Uint8Array(totalLen);
+        let offset = 0;
+        for (const part of pcmParts) { allPcm.set(part, offset); offset += part.length; }
+        const finalWav = pcm16ToWavBytes(allPcm, 24000, 1);
+        const blob = new Blob([finalWav], { type: 'audio/wav' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dalyrhyma-hd-audio-${Date.now()}.wav`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Downloaded HD WAV audio!');
+      }
+
+      /* ===================== v9.0 GEMINI AI YOUTUBE TRANSCRIBE & SUMMARIZE ===================== */
+      function setAiStatus(msg, show = true) {
+        const el = document.getElementById('ai-sermon-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.toggle('show', show);
+      }
+
+      function parseGeminiJsonResult(rawText) {
+        const cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (e) {
+          const m = cleaned.match(/\{[\s\S]*\}/);
+          if (m) {
+            try { return JSON.parse(m[0]); } catch (e2) {}
+          }
+        }
+        return {
+          summary: cleaned,
+          keyTakeaways: [],
+          scriptures: detectScriptures(cleaned),
+          actionSteps: [],
+          transcript: ''
+        };
+      }
+
+      async function callGeminiSermonAI(mode) {
+        const key = (appState.settings?.geminiApiKey || '').trim();
+        if (!key) {
+          toast('Add your Google Gemini API Key in Settings (⚙) first.');
+          openModal('modal-settings');
+          return;
+        }
+        const s = getActiveSermon();
+        if (!s) return;
+        const model = appState.settings?.geminiTextModel || 'gemini-3.8-flash';
+        const btnYt = document.getElementById('btn-ai-yt-transcribe');
+        const btnTxt = document.getElementById('btn-ai-summarize-text');
+        if (btnYt) btnYt.disabled = true;
+        if (btnTxt) btnTxt.disabled = true;
+
+        try {
+          const parts = [];
+          if (mode === 'youtube') {
+            const ytVal = document.getElementById('sermon-yt-url')?.value || s.youtubeId || '';
+            const vid = extractYouTubeId(ytVal);
+            if (!vid) { toast('Load a valid public YouTube URL first.'); return; }
+            setAiStatus(`⏳ Watching YouTube sermon with ${model}... Keep watching & taking notes above!`);
+            parts.push({
+              file_data: {
+                file_uri: `https://www.youtube.com/watch?v=${vid}`,
+                mime_type: 'video/mp4'
+              }
+            });
+            parts.push({
+              text: 'Analyze this sermon/devotion video carefully. Return ONLY valid JSON (no markdown fences) with these exact keys: "summary" (3-5 sentence executive summary), "keyTakeaways" (array of 4-7 concise bullet strings), "scriptures" (array of exact Bible references mentioned, e.g. "Romans 8:28"), "actionSteps" (array of 2-4 practical Monday-Saturday application steps), and "transcript" (verbatim timestamped transcript paragraphs formatted as [MM:SS] Speaker text).'
+            });
+          } else {
+            const pasted = (document.getElementById('paste-transcript-input')?.value || '').trim();
+            const existingNotes = (s.blocks || []).map(b => `[${b.time}] (${b.tag}) ${b.text}`).join('\n');
+            const srcText = pasted || liveTranscriptBuffer.trim() || s.aiTranscript || existingNotes;
+            if (!srcText) {
+              toast('Record live audio, paste a transcript, or add notes first.');
+              return;
+            }
+            setAiStatus(`⏳ Summarizing transcript with ${model}...`);
+            parts.push({
+              text: `Summarize this sermon transcript/notes clearly. Return ONLY valid JSON (no markdown fences) with these exact keys: "summary" (3-5 sentence executive summary), "keyTakeaways" (array of 4-7 concise bullet strings), "scriptures" (array of exact Bible references mentioned), "actionSteps" (array of 2-4 practical Monday-Saturday application steps), and "transcript" (leave empty string "" if already verbatim or clean timestamped version).\n\nCONTENT:\n${srcText.slice(0, 60000)}`
+            });
+          }
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key
+            },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data?.error?.message || `Gemini HTTP ${res.status}`);
+          }
+          const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+          const parsed = parseGeminiJsonResult(rawText);
+
+          s.aiSummary = {
+            summary: parsed.summary || '',
+            keyTakeaways: Array.isArray(parsed.keyTakeaways) ? parsed.keyTakeaways : [],
+            scriptures: Array.isArray(parsed.scriptures) && parsed.scriptures.length
+              ? parsed.scriptures
+              : detectScriptures((parsed.summary || '') + ' ' + (parsed.transcript || '')),
+            actionSteps: Array.isArray(parsed.actionSteps) ? parsed.actionSteps : [],
+            generatedAt: new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
+            model
+          };
+          if (parsed.transcript && parsed.transcript.trim()) {
+            s.aiTranscript = parsed.transcript.trim();
+          } else if (mode === 'text') {
+            const pasted = (document.getElementById('paste-transcript-input')?.value || '').trim();
+            if (pasted || liveTranscriptBuffer.trim()) {
+              s.aiTranscript = (pasted || liveTranscriptBuffer.trim());
+            }
+          }
+          saveState();
+          renderAiSermonPanel();
+          setAiStatus(`✓ Done (${model})! Saved for Google Docs & PDF export.`, true);
+          toast('AI summary & transcript saved!');
+        } catch (err) {
+          setAiStatus(`⚠ ${err.message}. Tip: Ensure video is Public, switch to Gemini 3.5 Flash-Lite in Settings, or use "Paste YouTube Transcript" below.`, true);
+          toast('Gemini request failed — see tip below player.');
+        } finally {
+          if (btnYt) btnYt.disabled = false;
+          if (btnTxt) btnTxt.disabled = false;
+        }
+      }
+
+      function renderAiSermonPanel() {
+        const s = getActiveSermon();
+        const badge = document.getElementById('ai-sermon-badge');
+        const sumEl = document.getElementById('ai-summary-content');
+        const trEl = document.getElementById('ai-transcript-content');
+        if (!s || !sumEl || !trEl) return;
+
+        const ai = s.aiSummary;
+        if (!ai || (!ai.summary && !(ai.keyTakeaways || []).length)) {
+          if (badge) badge.textContent = 'Gemini Ready';
+          sumEl.innerHTML = `<div style="color:var(--dim);">Load a public YouTube sermon above and tap <strong>✦ AI Transcribe &amp; Summarize</strong> (or paste/record a transcript and tap <strong>⚡ Summarize Transcript/Notes</strong>). Everything saves automatically for Google Docs &amp; PDF export.</div>`;
+        } else {
+          if (badge) badge.textContent = `Saved • ${ai.generatedAt || 'AI'}`;
+          const refs = (ai.scriptures || []).map(r => `<button type="button" class="scripture-pill" data-open-ref="${esc(r)}">📖 ${esc(r)}</button>`).join('');
+          const actions = (ai.actionSteps || []).map((a, i) => `
+            <div class="ai-action-item">
+              <span>${esc(a)}</span>
+              <button type="button" class="btn btn-sm" data-ai-add-action="${i}">+ Note</button>
+            </div>`).join('');
+          sumEl.innerHTML = `
+            <div style="font-size:0.7rem;color:var(--dim);margin-bottom:6px;">AI-Generated Summary (${esc(ai.model || 'Gemini')}) &mdash; kept separate from verbatim speaker transcript</div>
+            <div class="ai-section-label">Executive Summary</div>
+            <p style="font-size:0.9rem;line-height:1.62;color:var(--ivory);margin:0;">${esc(ai.summary)}</p>
+            ${(ai.keyTakeaways || []).length ? `<div class="ai-section-label">Key Takeaways</div><ul class="ai-bullet-list">${ai.keyTakeaways.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
+            ${refs ? `<div class="ai-section-label">Scriptures Referenced</div><div class="scripture-pill-row">${refs}</div>` : ''}
+            ${actions ? `<div class="ai-section-label" style="display:flex;justify-content:space-between;align-items:center;"><span>Action Steps (Feeds 6-Day Activation)</span><button type="button" class="btn btn-sm btn-gold" id="btn-ai-send-all-actions">Send All to Notes</button></div>${actions}` : ''}
+          `;
+        }
+
+        if (s.aiTranscript) {
+          trEl.style.color = 'var(--ivory)';
+          trEl.textContent = s.aiTranscript;
+        } else {
+          trEl.style.color = 'var(--dim)';
+          trEl.textContent = 'No AI transcript generated for this sermon yet.';
+        }
+      }
+
       /* ===================== EXPORT HUB, TABLE MODE & QUOTE STUDIO ===================== */
-      function buildExportHTML(s) {
+      function getExportOpts() {
+        return {
+          notes: document.getElementById('exp-inc-notes')?.checked ?? true,
+          summary: document.getElementById('exp-inc-summary')?.checked ?? true,
+          transcript: document.getElementById('exp-inc-transcript')?.checked ?? true
+        };
+      }
+
+      function buildExportHTML(s, opts = getExportOpts()) {
+        const ai = s.aiSummary;
+        const summaryHTML = opts.summary && ai && (ai.summary || (ai.keyTakeaways || []).length) ? `
+          <div style="background:#FAF7EE;border-left:4px solid #D4AF37;padding:12px 16px;margin:18px 0;border-radius:6px;">
+            <div style="font-size:11px;font-weight:bold;letter-spacing:1.5px;color:#2B1055;text-transform:uppercase;margin-bottom:6px;">AI Study Summary &amp; Takeaways</div>
+            ${ai.summary ? `<p style="margin:4px 0 10px;line-height:1.6;">${esc(ai.summary)}</p>` : ''}
+            ${(ai.keyTakeaways || []).length ? `<ul style="margin:6px 0;padding-left:18px;line-height:1.55;">${ai.keyTakeaways.map(k => `<li style="margin-bottom:4px;">${esc(k)}</li>`).join('')}</ul>` : ''}
+            ${(ai.scriptures || []).length ? `<div style="margin-top:8px;font-size:13px;"><strong>Scriptures Referenced:</strong> ${ai.scriptures.map(esc).join(' &bull; ')}</div>` : ''}
+            ${(ai.actionSteps || []).length ? `<div style="margin-top:8px;"><strong>Action Steps:</strong><ul style="margin:4px 0;padding-left:18px;">${ai.actionSteps.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+          </div>` : '';
+
+        const notesHTML = opts.notes && (s.blocks || []).length ? `
+          <h2 style="color:#2B1055;border-bottom:1px solid #D4AF37;padding-bottom:4px;font-size:16px;margin-top:22px;">My Sermon Notes</h2>
+          ${(s.blocks || []).map(b => `<p style="margin:8px 0;line-height:1.55;"><strong>[${esc(b.time)}] (${esc(b.tag)})</strong> ${esc(b.text)}</p>`).join('')}` : '';
+
+        const transcriptText = s.aiTranscript || '';
+        const transcriptHTML = opts.transcript && transcriptText ? `
+          <h2 style="color:#2B1055;border-bottom:1px solid #D4AF37;padding-bottom:4px;font-size:16px;margin-top:22px;">Full Transcript (Verbatim)</h2>
+          <div style="font-size:12.5px;line-height:1.65;color:#2D283E;white-space:pre-wrap;">${esc(transcriptText)}</div>` : '';
+
         return `<div style="font-family:Georgia,serif;color:#1A1526;max-width:740px;margin:0 auto;">
           <div style="border-bottom:3px solid #2B1055;padding-bottom:12px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
@@ -2725,7 +3878,9 @@
             <h1 style="margin:6px 0;color:#2B1055;">${esc(s.title)}</h1>
             <div style="font-size:13px;color:#555;">Speaker: ${esc(s.speaker)} | Series: ${esc(s.series)} | Date: ${esc(s.date)}</div>
           </div>
-          ${(s.blocks || []).map(b => `<p style="margin:10px 0;"><strong>[${esc(b.time)}] (${esc(b.tag)})</strong> ${esc(b.text)}</p>`).join('')}
+          ${summaryHTML}
+          ${notesHTML}
+          ${transcriptHTML}
           <div style="margin-top:28px;font-size:11px;color:#777;text-align:center;">Exported from DALYRHYMA by Pristine Innovationz</div>
         </div>`;
       }
@@ -2914,7 +4069,7 @@
 
         // Register Service Worker on HTTPS/localhost
         if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-          navigator.serviceWorker.register('./sw.js?v=8').then(r => r.update?.()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=9').then(r => r.update?.()).catch(() => {});
         }
 
         try {
@@ -3405,7 +4560,20 @@
           document.getElementById('exp-gdocs')?.addEventListener('click', async () => {
             const s = getActiveSermon();
             const html = buildExportHTML(s);
-            const plain = `${s.title}\n` + (s.blocks || []).map(b => `[${b.time}] (${b.tag}) ${b.text}`).join('\n');
+            const opts = getExportOpts();
+            const plainParts = [s.title, `Speaker: ${s.speaker || ''} | Series: ${s.series || ''} | Date: ${s.date || ''}`];
+            if (opts.summary && s.aiSummary?.summary) {
+              plainParts.push('', 'AI STUDY SUMMARY', s.aiSummary.summary);
+              if ((s.aiSummary.keyTakeaways || []).length) plainParts.push(...s.aiSummary.keyTakeaways.map(k => '• ' + k));
+              if ((s.aiSummary.actionSteps || []).length) plainParts.push('', 'ACTION STEPS', ...s.aiSummary.actionSteps.map(a => '- ' + a));
+            }
+            if (opts.notes && (s.blocks || []).length) {
+              plainParts.push('', 'MY SERMON NOTES', ...s.blocks.map(b => `[${b.time}] (${b.tag}) ${b.text}`));
+            }
+            if (opts.transcript && s.aiTranscript) {
+              plainParts.push('', 'FULL TRANSCRIPT', s.aiTranscript);
+            }
+            const plain = plainParts.join('\n');
             try {
               if (window.ClipboardItem) {
                 await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]);
@@ -3421,8 +4589,27 @@
           });
           document.getElementById('exp-md')?.addEventListener('click', () => {
             const s = getActiveSermon();
-            const md = `# ${s.title}\n**Speaker:** ${s.speaker} | **Date:** ${s.date}\n\n` + (s.blocks || []).map(b => `- **[${b.time}] \`${b.tag}\`** — ${b.text}`).join('\n');
-            downloadFile('dalyrhyma-study-guide.md', md, 'text/markdown');
+            const opts = getExportOpts();
+            const lines = [`# ${s.title}`, `**Speaker:** ${s.speaker} | **Series:** ${s.series} | **Date:** ${s.date}`, ``];
+            if (opts.summary && s.aiSummary) {
+              lines.push(`## AI Study Summary`, s.aiSummary.summary || '', ``);
+              if ((s.aiSummary.keyTakeaways || []).length) {
+                lines.push(`### Key Takeaways`, ...s.aiSummary.keyTakeaways.map(k => `- ${k}`), ``);
+              }
+              if ((s.aiSummary.scriptures || []).length) {
+                lines.push(`**Scriptures:** ${s.aiSummary.scriptures.join(', ')}`, ``);
+              }
+              if ((s.aiSummary.actionSteps || []).length) {
+                lines.push(`### Action Steps`, ...s.aiSummary.actionSteps.map(a => `- [ ] ${a}`), ``);
+              }
+            }
+            if (opts.notes && (s.blocks || []).length) {
+              lines.push(`## My Sermon Notes`, ...s.blocks.map(b => `- **[${b.time}] \`${b.tag}\`** — ${b.text}`), ``);
+            }
+            if (opts.transcript && s.aiTranscript) {
+              lines.push(`## Full Transcript (Verbatim)`, s.aiTranscript, ``);
+            }
+            downloadFile('dalyrhyma-study-guide.md', lines.join('\n'), 'text/markdown');
           });
 
           // Take It to the Table Mode
@@ -3479,20 +4666,47 @@
 
           // Settings & Backup
           const openSettings = () => {
+            document.getElementById('setting-gemini-key').value = appState.settings?.geminiApiKey || '';
+            document.getElementById('setting-tts-model').value = appState.settings?.geminiTtsModel || 'gemini-3.8-flash-tts';
+            document.getElementById('setting-text-model').value = appState.settings?.geminiTextModel || 'gemini-3.8-flash';
+            document.getElementById('setting-tts-style-preset').value = appState.settings?.geminiTtsStyle || 'Warm, reverent, unhurried Bible narrator';
             document.getElementById('setting-yt-key').value = appState.settings?.ytApiKey || '';
             document.getElementById('setting-openai-key').value = appState.settings?.openaiApiKey || '';
+            document.getElementById('tts-preview-status').textContent = '';
             openModal('modal-settings');
           };
           document.getElementById('btn-open-settings')?.addEventListener('click', openSettings);
           document.getElementById('btn-open-settings-side')?.addEventListener('click', openSettings);
+          document.getElementById('btn-tts-settings-link')?.addEventListener('click', openSettings);
           document.getElementById('btn-save-settings')?.addEventListener('click', () => {
             appState.settings = {
+              geminiApiKey: document.getElementById('setting-gemini-key').value.trim(),
+              geminiTtsModel: document.getElementById('setting-tts-model').value,
+              geminiTextModel: document.getElementById('setting-text-model').value,
+              geminiVoice: document.getElementById('tts-voice-select')?.value || appState.settings?.geminiVoice || 'Gacrux',
+              geminiTtsStyle: document.getElementById('setting-tts-style-preset').value,
               ytApiKey: document.getElementById('setting-yt-key').value.trim(),
               openaiApiKey: document.getElementById('setting-openai-key').value.trim()
             };
             saveState();
             closeModal('modal-settings');
-            toast('Settings saved.');
+            toast('Settings & Gemini API saved.');
+          });
+          document.getElementById('btn-test-tts-voice')?.addEventListener('click', async () => {
+            const st = document.getElementById('tts-preview-status');
+            appState.settings.geminiApiKey = document.getElementById('setting-gemini-key').value.trim();
+            appState.settings.geminiTtsModel = document.getElementById('setting-tts-model').value;
+            appState.settings.geminiTtsStyle = document.getElementById('setting-tts-style-preset').value;
+            const voice = document.getElementById('tts-voice-select')?.value || 'Gacrux';
+            if (st) st.textContent = `Testing ${voice}...`;
+            try {
+              const obj = await fetchGeminiTtsAudio('The Lord is my shepherd; I shall not want.', voice);
+              const aud = new Audio(obj.url);
+              await aud.play();
+              if (st) st.textContent = `Playing ${voice} ✓`;
+            } catch (e) {
+              if (st) st.textContent = e.message === 'MISSING_GEMINI_KEY' ? 'Enter Gemini key above first.' : e.message;
+            }
           });
           document.getElementById('btn-export-backup')?.addEventListener('click', () => {
             downloadFile('dalyrhyma-backup.json', JSON.stringify(appState, null, 2), 'application/json');
@@ -3536,6 +4750,193 @@
             switchTab('home');
             startSplashIntro();
           });
+
+          // v9.0 — AI YouTube Transcription & Summarization Handlers
+          document.getElementById('btn-ai-yt-transcribe')?.addEventListener('click', () => callGeminiSermonAI('youtube'));
+          document.getElementById('btn-ai-summarize-text')?.addEventListener('click', () => callGeminiSermonAI('text'));
+          document.getElementById('btn-export-from-ai')?.addEventListener('click', () => openModal('modal-export'));
+          document.getElementById('toggle-ai-panel')?.addEventListener('click', e => {
+            const b = document.getElementById('ai-panel-body');
+            const hidden = b.style.display === 'none';
+            b.style.display = hidden ? 'block' : 'none';
+            e.target.textContent = hidden ? 'Hide ▴' : 'Show ▾';
+          });
+          document.querySelectorAll('[data-ai-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-ai-tab');
+              document.querySelectorAll('[data-ai-tab]').forEach(b => b.classList.toggle('active', b === btn));
+              document.querySelectorAll('.ai-subpane').forEach(p => p.classList.remove('active'));
+              document.getElementById(`ai-subpane-${target}`)?.classList.add('active');
+            });
+          });
+          document.getElementById('ai-summary-content')?.addEventListener('click', e => {
+            const refBtn = e.target.closest('[data-open-ref]');
+            if (refBtn) { openBibleDrawer(refBtn.getAttribute('data-open-ref')); return; }
+            const addOne = e.target.closest('[data-ai-add-action]');
+            if (addOne) {
+              const s = getActiveSermon();
+              const idx = parseInt(addOne.getAttribute('data-ai-add-action'), 10);
+              const txt = s?.aiSummary?.actionSteps?.[idx];
+              if (txt) { addSermonBlock(txt, 'Action Step'); toast('Action Step added to Saved Notes & 6-Day Loop!'); }
+              return;
+            }
+            if (e.target.closest('#btn-ai-send-all-actions')) {
+              const s = getActiveSermon();
+              (s?.aiSummary?.actionSteps || []).forEach(a => addSermonBlock(a, 'Action Step'));
+              toast('All Action Steps sent to Saved Notes!');
+            }
+          });
+          document.getElementById('btn-copy-ai-transcript')?.addEventListener('click', async () => {
+            const s = getActiveSermon();
+            if (!s?.aiTranscript) { toast('No AI transcript yet.'); return; }
+            await navigator.clipboard.writeText(s.aiTranscript).catch(() => {});
+            toast('Verbatim transcript copied!');
+          });
+          document.getElementById('btn-ai-transcript-to-notes')?.addEventListener('click', () => {
+            const s = getActiveSermon();
+            if (!s?.aiTranscript) { toast('No AI transcript yet.'); return; }
+            addSermonBlock(s.aiTranscript, 'Transcript');
+            toast('Transcript stamped into Saved Notes!');
+          });
+
+          // v9.0 — Ethiopian Bible PDF Vault & Reader Handlers
+          try {
+            pdfBooks = await BibleDB.getAll('pdf_books');
+            if (appState.activePdfId && pdfBooks.some(b => b.id === appState.activePdfId)) {
+              openPdfBook(appState.activePdfId);
+            } else if (pdfBooks.length) {
+              openPdfBook(pdfBooks[0].id);
+            } else {
+              renderPdfBookList();
+            }
+          } catch (e) { renderPdfBookList(); }
+
+          document.getElementById('import-bible-pdf')?.addEventListener('change', e => {
+            const f = e.target.files?.[0];
+            if (f) handleBiblePdfUpload(f);
+            e.target.value = '';
+          });
+          document.getElementById('pdf-book-list')?.addEventListener('click', async e => {
+            const openBtn = e.target.closest('[data-open-pdf]');
+            if (openBtn) { openPdfBook(openBtn.getAttribute('data-open-pdf')); return; }
+            const delBtn = e.target.closest('[data-del-pdf]');
+            if (delBtn) {
+              const id = delBtn.getAttribute('data-del-pdf');
+              await BibleDB.remove(id, 'pdf_books');
+              pdfBooks = pdfBooks.filter(b => b.id !== id);
+              if (activePdfBook?.id === id) {
+                activePdfBook = null;
+                document.getElementById('pdf-reader-shell')?.classList.remove('open');
+              }
+              renderPdfBookList();
+              toast('Removed uploaded PDF from offline Vault.');
+            }
+          });
+          document.getElementById('pdf-chapter-select')?.addEventListener('change', e => {
+            const pg = parseInt(e.target.value, 10);
+            if (pg) renderPdfPage(pg);
+          });
+          document.getElementById('pdf-page-input')?.addEventListener('change', e => {
+            const pg = parseInt(e.target.value, 10);
+            if (pg) renderPdfPage(pg);
+          });
+          document.getElementById('btn-pdf-prev')?.addEventListener('click', () => {
+            if (activePdfBook && activePdfPage > 1) renderPdfPage(activePdfPage - 1);
+          });
+          document.getElementById('btn-pdf-next')?.addEventListener('click', () => {
+            if (activePdfBook && activePdfPage < activePdfBook.totalPages) renderPdfPage(activePdfPage + 1);
+          });
+          document.getElementById('btn-pdf-font-minus')?.addEventListener('click', () => {
+            pdfFontRem = Math.max(0.88, +(pdfFontRem - 0.1).toFixed(2));
+            renderPdfPage(activePdfPage);
+          });
+          document.getElementById('btn-pdf-font-plus')?.addEventListener('click', () => {
+            pdfFontRem = Math.min(1.8, +(pdfFontRem + 0.1).toFixed(2));
+            renderPdfPage(activePdfPage);
+          });
+          document.getElementById('btn-pdf-search')?.addEventListener('click', () => {
+            searchInsidePdf(document.getElementById('pdf-search-input')?.value || '');
+          });
+          document.getElementById('pdf-search-input')?.addEventListener('keydown', e => {
+            if (e.key === 'Enter') searchInsidePdf(e.target.value);
+          });
+          document.getElementById('pdf-search-hits')?.addEventListener('click', e => {
+            const btn = e.target.closest('[data-jump-pdf-page]');
+            if (btn) { renderPdfPage(parseInt(btn.getAttribute('data-jump-pdf-page'), 10)); }
+          });
+          document.getElementById('btn-pdf-read-page')?.addEventListener('click', () => {
+            if (!activePdfBook) { toast('Upload & open a Bible PDF first.'); return; }
+            const pageTxt = activePdfBook.pages[activePdfPage - 1] || '';
+            startTtsOnText(pageTxt, `${activePdfBook.title} — p.${activePdfPage}`, 'pdf');
+          });
+          document.getElementById('btn-pdf-note-page')?.addEventListener('click', () => {
+            if (!activePdfBook) return;
+            const excerpt = (activePdfBook.pages[activePdfPage - 1] || '').slice(0, 320);
+            addSermonBlock(`${activePdfBook.title} (p.${activePdfPage}): "${excerpt}..."`, 'Scripture');
+            toast('Sent page excerpt to Sermon Studio!');
+          });
+
+          // v9.0 — HD Audio TTS Dock Controls + Parallel Verse "Listen HD" Delegation
+          const ttsVoiceSel = document.getElementById('tts-voice-select');
+          if (ttsVoiceSel) {
+            ttsVoiceSel.value = appState.settings?.geminiVoice || 'Gacrux';
+            ttsVoiceSel.addEventListener('change', () => {
+              appState.settings.geminiVoice = ttsVoiceSel.value;
+              saveState();
+            });
+          }
+          document.getElementById('tts-speed-select')?.addEventListener('change', e => {
+            ttsAudioEl.playbackRate = parseFloat(e.target.value || '1');
+          });
+          document.getElementById('btn-tts-play')?.addEventListener('click', () => {
+            if (ttsPaused && ttsQueue.length) {
+              ttsPaused = false;
+              if (document.getElementById('tts-use-browser')?.checked) {
+                window.speechSynthesis?.resume();
+              } else {
+                ttsAudioEl.play().catch(() => {});
+              }
+              updateTtsDockUI();
+              return;
+            }
+            if (activePdfBook) {
+              startTtsOnText(activePdfBook.pages[activePdfPage - 1] || '', `${activePdfBook.title} — p.${activePdfPage}`, 'pdf');
+            } else {
+              const firstVerse = document.querySelector('#bible-results-grid .verse-text')?.textContent || '';
+              if (firstVerse) startTtsOnText(firstVerse, currentBibleRef, 'verse');
+              else toast('Lookup a passage or upload a Bible PDF first.');
+            }
+          });
+          document.getElementById('btn-tts-pause')?.addEventListener('click', () => {
+            ttsPaused = true;
+            try { ttsAudioEl.pause(); } catch (e) {}
+            try { window.speechSynthesis?.pause(); } catch (e) {}
+            updateTtsDockUI();
+          });
+          document.getElementById('btn-tts-stop')?.addEventListener('click', stopTtsPlayback);
+          document.getElementById('btn-tts-prev')?.addEventListener('click', () => {
+            if (!ttsQueue.length) return;
+            ttsPlaying = true; ttsPaused = false;
+            playTtsChunkAt(Math.max(0, ttsIndex - 1), ++ttsSessionId);
+          });
+          document.getElementById('btn-tts-next')?.addEventListener('click', () => {
+            if (!ttsQueue.length) return;
+            ttsPlaying = true; ttsPaused = false;
+            playTtsChunkAt(ttsIndex + 1, ++ttsSessionId);
+          });
+          document.getElementById('btn-tts-download')?.addEventListener('click', stitchAndDownloadWav);
+
+          // Listen HD on any Parallel Bible verse card (main tab or slide-over drawer)
+          const handleListenVerse = e => {
+            const btn = e.target.closest('[data-listen-verse-text]');
+            if (!btn) return;
+            const ref = btn.getAttribute('data-listen-verse-ref') || 'Scripture';
+            const txt = btn.getAttribute('data-listen-verse-text') || '';
+            startTtsOnText(txt, ref, 'verse');
+            toast(`Reading ${ref}...`);
+          };
+          document.getElementById('tab-bible')?.addEventListener('click', handleListenVerse);
+          document.getElementById('bible-drawer-backdrop')?.addEventListener('click', handleListenVerse);
 
           // Initial Render
           renderActiveSermon();
