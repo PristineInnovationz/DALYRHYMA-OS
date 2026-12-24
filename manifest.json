@@ -2,7 +2,7 @@
   "id": "./",
   "name": "DALYRHYMA \u2014 Daily Altar & Sermon Studio",
   "short_name": "DALYRHYMA",
-  "description": "Lifting up the name of Jesus \u2014 Ethiopian Bible PDF Reader + Gemini 3.8 HD Audio TTS, AI YouTube Sermon Transcribe & Summarize, Guided 3-Step Daily Altar, Parallel Bible Engine & Prayer Vault.",
+  "description": "Lifting up the name of Jesus \u2014 Compliant Free Non-Commercial API.Bible Starter (GNT + The Message), Ethiopian Bible PDF Reader + Gemini 3.8 HD Audio TTS, AI YouTube Sermon Transcribe & Summarize, Guided 3-Step Daily Altar & Prayer Vault.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

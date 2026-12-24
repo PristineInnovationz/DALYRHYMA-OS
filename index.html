@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DALYRHYMA" />
   <title>DALYRHYMA — Daily Altar &amp; Sermon Studio</title>
-  <link rel="manifest" href="./manifest.json?v=9" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=9" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=9" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=9" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9" />
-  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=9" />
+  <link rel="manifest" href="./manifest.json?v=10" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=10" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=10" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=10" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=10" />
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=10" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1432,6 +1432,79 @@
       .pdf-page-view { padding: 14px; font-size: 1.06rem; }
       .tts-mini-select { max-width: 138px; font-size: 0.7rem; }
     }
+    /* === DALYRHYMA v10.0 API.Bible Starter (Non-Commercial GNT + MSG) & Attribution === */
+    .apibible-attrib-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(9, 7, 16, 0.62);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .apibible-attrib-bar a {
+      color: var(--gold-light);
+      text-decoration: underline;
+    }
+    .verse-card.licensed-card {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(43, 22, 78, 0.62) 0%, rgba(11, 8, 20, 0.94) 100%);
+    }
+    .verse-copyright-note {
+      font-size: 0.66rem;
+      line-height: 1.4;
+      color: var(--dim);
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .tts-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #FDE68A;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .chip.chip-licensed {
+      border-color: rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+    }
+    .chip.chip-licensed.active {
+      background: rgba(212, 175, 55, 0.24);
+      border-color: var(--gold-light);
+      color: #FFF9E6;
+    }
+    .copyright-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(9, 7, 16, 0.62);
+      border: 1px solid var(--border-gold);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .copyright-item strong { color: var(--gold-light); }
+    .copyright-item a { color: var(--gold-light); text-decoration: underline; }
+    .apibible-status-box {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(9, 7, 16, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -2078,6 +2151,10 @@
             <div class="chip-row" id="bible-trans-pills"></div>
             <div id="bible-canon-bridge"></div>
             <div class="parallel-grid" id="bible-results-grid"></div>
+            <div class="apibible-attrib-bar" id="bible-apibible-attrib">
+              <span>Licensed translations powered by <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a> &bull; Free Non-Commercial Starter Plan</span>
+              <button type="button" class="btn btn-sm" id="btn-open-copyright-bible">Copyright &amp; Permissions</button>
+            </div>
           </div>
 
           <div class="panel">
@@ -2159,6 +2236,10 @@
         <div class="chip-row" id="drawer-trans-pills"></div>
         <div id="drawer-canon-bridge"></div>
         <div id="drawer-bible-results" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;"></div>
+        <div class="apibible-attrib-bar" style="margin-top:14px;">
+          <span><a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a> &bull; Non-Commercial Starter</span>
+          <button type="button" class="btn btn-sm" id="btn-open-copyright-drawer">Copyright</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2278,6 +2359,20 @@
         </div>
         <hr style="border:none;border-top:1px solid rgba(212,175,55,0.16);margin:2px 0;" />
         <div>
+          <label style="font-size:0.74rem;color:var(--gold-light);font-weight:700;">API.Bible Key — Free Non-Commercial Starter (GNT + The Message)</label>
+          <input type="password" id="setting-apibible-key" class="input" style="margin-top:4px;" placeholder="Paste API.Bible key from api.bible dashboard..." />
+          <input type="text" id="setting-apibible-proxy" class="input" style="margin-top:6px;font-size:0.76rem;" placeholder="Optional proxy base URL (leave blank for https://rest.api.bible/v1)" />
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-gold" id="btn-apibible-detect">↻ Connect &amp; Auto-Detect GNT + MSG</button>
+            <button type="button" class="btn btn-sm" id="btn-apibible-clear-cache">Clear 30-Day Cache</button>
+          </div>
+          <div class="apibible-status-box" id="apibible-status-box">
+            Starter Plan: $0/mo &bull; 3 copyrighted Bibles &bull; 5,000 calls/mo &bull; Strictly non-commercial (no ads, paid tiers, or AI/TTS conversion on copyrighted text). Key is kept locally on this device via the <code>api-key</code> header.
+          </div>
+          <div style="font-size:0.69rem;color:var(--dim);margin-top:4px;" id="apibible-meter-label">Local meter: 0 / 5,000 calls logged this month</div>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(212,175,55,0.16);margin:2px 0;" />
+        <div>
           <label style="font-size:0.74rem;color:var(--gold-light);font-weight:700;">Optional YouTube Data API v3 Key (Live Search)</label>
           <input type="password" id="setting-yt-key" class="input" style="margin-top:4px;" placeholder="AIza..." />
         </div>
@@ -2299,11 +2394,47 @@
     </div>
   </div>
 
+  <!-- Scripture Copyright & API.Bible Starter Licensing Modal -->
+  <div class="overlay-backdrop" id="modal-copyright">
+    <div class="modal-sheet">
+      <div class="panel-head">
+        <div class="panel-title">⚖️ SCRIPTURE COPYRIGHT &amp; LICENSING</div>
+        <button type="button" class="btn btn-icon" data-close-modal="modal-copyright">&times;</button>
+      </div>
+      <div style="display:grid;gap:10px;font-size:0.8rem;line-height:1.55;color:var(--muted);">
+        <div class="copyright-item">
+          <strong>API.Bible — Non-Commercial Starter Attribution</strong><br />
+          Licensed Bible translations displayed in DALYRHYMA are supplied by <a href="https://api.bible" target="_blank" rel="noopener">API.Bible</a> (American Bible Society) under its <strong>Non-Commercial Starter Plan</strong> (strictly no ads, paid subscriptions, in-app purchases, or freemium upsells). Web usage is reported via API.Bible's Fair Use Management System (FUMS), and cached passages refresh automatically at least once every <strong>30 days</strong>.
+        </div>
+        <div id="copyright-translations-list" style="display:grid;gap:8px;"></div>
+        <div class="copyright-item">
+          <strong>Audio &amp; AI Format Notice</strong><br />
+          Per API.Bible Terms &amp; Conditions, copyrighted translations (such as GNT and The Message) are displayed as <strong>text only</strong> and are locked out of Gemini HD TTS / device TTS conversion and AI prompts. Public-domain translations (<strong>KJV, WEB, ASV, BBE</strong>) and public-domain uploaded PDFs remain fully enabled for HD narration.
+        </div>
+        <div class="copyright-item">
+          <strong>Public Domain &amp; Open-Access Editions</strong><br />
+          World English Bible (WEB), King James Version (KJV), Bible in Basic English (BBE), and American Standard Version (ASV) are served via <a href="https://bible-api.com" target="_blank" rel="noopener">bible-api.com</a>.
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:4px;">
+          <span style="font-size:0.72rem;color:var(--dim);" id="copyright-cache-info">30-day cache: 0 passages stored</span>
+          <button type="button" class="btn btn-sm" id="btn-copyright-refresh-cache">↻ Force Refresh Cache</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official API.Bible FUMS v3 Fair-Use Tracker (Required for Web Apps/PWAs) -->
+  <script>
+    window.fumsData = window.fumsData || [];
+    window.fums = window.fums || function () { window.fumsData.push(arguments); };
+  </script>
+  <script src="https://pkg.api.bible/fumsV3.min.js" async></script>
+
   <div class="toast" id="toast"></div>
 
   <script>
     /* ======================================================================
-       DALYRHYMA v9.0 — STANDALONE PWA ENGINE
+       DALYRHYMA v10.0 — STANDALONE PWA ENGINE
        Pristine Innovationz
        ====================================================================== */
     (() => {
@@ -2411,12 +2542,16 @@
         fridayReflection: '',
         pdfBookmarks: {},
         activePdfId: '',
+        apiBibleVersions: [],
+        apiBibleUsage: { month: '', count: 0 },
         settings: {
           geminiApiKey: '',
           geminiTtsModel: 'gemini-3.8-flash-tts',
           geminiTextModel: 'gemini-3.8-flash',
           geminiVoice: 'Gacrux',
           geminiTtsStyle: 'Warm, reverent, unhurried Bible narrator',
+          apiBibleKey: '',
+          apiBibleProxyUrl: '',
           ytApiKey: '',
           openaiApiKey: ''
         }
@@ -2460,6 +2595,8 @@
             const merged = Object.assign({}, DEFAULT_STATE, parsed);
             merged.settings = Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {});
             merged.pdfBookmarks = Object.assign({}, parsed.pdfBookmarks || {});
+            merged.apiBibleVersions = Array.isArray(parsed.apiBibleVersions) ? parsed.apiBibleVersions : [];
+            merged.apiBibleUsage = Object.assign({ month: '', count: 0 }, parsed.apiBibleUsage || {});
             return merged;
           }
         } catch (e) {}
@@ -2997,9 +3134,334 @@
 
       function normRef(r) { return String(r || '').trim().toLowerCase().replace(/\s+/g, ' '); }
 
+      /* ===================== v10.0 API.BIBLE STARTER ENGINE (GNT + MSG, 30-DAY CACHE, FUMS & TTS GUARD) ===================== */
+      const APIBIBLE_CACHE_KEY = 'dalyrhyma_apibible_cache_v10';
+      const APIBIBLE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // Required 30-day refresh max
+      let apiBibleCache = loadApiBibleCache();
+
+      function loadApiBibleCache() {
+        try {
+          const raw = localStorage.getItem(APIBIBLE_CACHE_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          const now = Date.now();
+          let pruned = false;
+          for (const k of Object.keys(obj)) {
+            if (!obj[k]?.cachedAt || (now - obj[k].cachedAt) > APIBIBLE_MAX_AGE_MS) {
+              delete obj[k];
+              pruned = true;
+            }
+          }
+          if (pruned) localStorage.setItem(APIBIBLE_CACHE_KEY, JSON.stringify(obj));
+          return obj;
+        } catch (e) { return {}; }
+      }
+
+      function saveApiBibleCache() {
+        try { localStorage.setItem(APIBIBLE_CACHE_KEY, JSON.stringify(apiBibleCache)); } catch (e) {}
+      }
+
+      function getApiBibleBaseUrl() {
+        const custom = (appState.settings?.apiBibleProxyUrl || '').trim().replace(/\/+$/, '');
+        return custom || 'https://rest.api.bible/v1';
+      }
+
+      function bumpApiBibleMeter() {
+        const ym = new Date().toISOString().slice(0, 7);
+        if (!appState.apiBibleUsage || appState.apiBibleUsage.month !== ym) {
+          appState.apiBibleUsage = { month: ym, count: 0 };
+        }
+        appState.apiBibleUsage.count += 1;
+        saveState();
+        updateApiBibleMeterUI();
+      }
+
+      function updateApiBibleMeterUI() {
+        const ym = new Date().toISOString().slice(0, 7);
+        const cnt = (appState.apiBibleUsage && appState.apiBibleUsage.month === ym) ? appState.apiBibleUsage.count : 0;
+        const lbl = document.getElementById('apibible-meter-label');
+        if (lbl) lbl.textContent = `Local meter: ${cnt.toLocaleString()} / 5,000 calls logged (${ym})`;
+        const cInfo = document.getElementById('copyright-cache-info');
+        if (cInfo) {
+          const n = Object.keys(apiBibleCache || {}).length;
+          cInfo.textContent = `30-day cache: ${n} ${n === 1 ? 'passage' : 'passages'} stored`;
+        }
+      }
+
+      function reportFumsView(token) {
+        if (!token) return;
+        try {
+          if (typeof window.fums === 'function') {
+            window.fums('trackView', token);
+          }
+        } catch (e) {}
+      }
+
+      // Standard USX 3-letter book codes for all 66 canonical books + common abbreviations
+      const USX_BOOK_MAP = {
+        'genesis':'GEN','gen':'GEN','ge':'GEN','gn':'GEN',
+        'exodus':'EXO','exod':'EXO','exo':'EXO','ex':'EXO',
+        'leviticus':'LEV','lev':'LEV','le':'LEV','lv':'LEV',
+        'numbers':'NUM','num':'NUM','nu':'NUM','nm':'NUM',
+        'deuteronomy':'DEU','deut':'DEU','deu':'DEU','dt':'DEU',
+        'joshua':'JOS','josh':'JOS','jos':'JOS',
+        'judges':'JDG','judg':'JDG','jdg':'JDG','jg':'JDG',
+        'ruth':'RUT','rut':'RUT','ru':'RUT',
+        '1 samuel':'1SA','1samuel':'1SA','1 sam':'1SA','1sam':'1SA','1sa':'1SA',
+        '2 samuel':'2SA','2samuel':'2SA','2 sam':'2SA','2sam':'2SA','2sa':'2SA',
+        '1 kings':'1KI','1kings':'1KI','1 kgs':'1KI','1kgs':'1KI','1ki':'1KI',
+        '2 kings':'2KI','2kings':'2KI','2 kgs':'2KI','2kgs':'2KI','2ki':'2KI',
+        '1 chronicles':'1CH','1chronicles':'1CH','1 chron':'1CH','1chr':'1CH','1ch':'1CH',
+        '2 chronicles':'2CH','2chronicles':'2CH','2 chron':'2CH','2chr':'2CH','2ch':'2CH',
+        'ezra':'EZR','ezr':'EZR',
+        'nehemiah':'NEH','neh':'NEH','ne':'NEH',
+        'esther':'EST','est':'EST','esth':'EST',
+        'job':'JOB','jb':'JOB',
+        'psalms':'PSA','psalm':'PSA','psa':'PSA','ps':'PSA','psm':'PSA',
+        'proverbs':'PRO','prov':'PRO','pro':'PRO','pr':'PRO',
+        'ecclesiastes':'ECC','eccl':'ECC','ecc':'ECC','ec':'ECC',
+        'song of solomon':'SNG','song of songs':'SNG','song':'SNG','sos':'SNG','sng':'SNG',
+        'isaiah':'ISA','isa':'ISA','is':'ISA',
+        'jeremiah':'JER','jer':'JER','je':'JER',
+        'lamentations':'LAM','lam':'LAM','la':'LAM',
+        'ezekiel':'EZK','ezek':'EZK','ezk':'EZK',
+        'daniel':'DAN','dan':'DAN','da':'DAN','dn':'DAN',
+        'hosea':'HOS','hos':'HOS','ho':'HOS',
+        'joel':'JOL','jol':'JOL','jl':'JOL',
+        'amos':'AMO','amo':'AMO','am':'AMO',
+        'obadiah':'OBA','obad':'OBA','oba':'OBA','ob':'OBA',
+        'jonah':'JON','jon':'JON',
+        'micah':'MIC','mic':'MIC','mi':'MIC',
+        'nahum':'NAM','nah':'NAM','nam':'NAM','na':'NAM',
+        'habakkuk':'HAB','hab':'HAB',
+        'zephaniah':'ZEP','zeph':'ZEP','zep':'ZEP',
+        'haggai':'HAG','hag':'HAG','hg':'HAG',
+        'zechariah':'ZEC','zech':'ZEC','zec':'ZEC',
+        'malachi':'MAL','mal':'MAL',
+        'matthew':'MAT','matt':'MAT','mat':'MAT','mt':'MAT',
+        'mark':'MRK','mrk':'MRK','mk':'MRK',
+        'luke':'LUK','luk':'LUK','lk':'LUK',
+        'john':'JHN','jhn':'JHN','jn':'JHN',
+        'acts':'ACT','act':'ACT','ac':'ACT',
+        'romans':'ROM','rom':'ROM','ro':'ROM','rm':'ROM',
+        '1 corinthians':'1CO','1corinthians':'1CO','1 cor':'1CO','1cor':'1CO','1co':'1CO',
+        '2 corinthians':'2CO','2corinthians':'2CO','2 cor':'2CO','2cor':'2CO','2co':'2CO',
+        'galatians':'GAL','gal':'GAL','ga':'GAL',
+        'ephesians':'EPH','eph':'EPH',
+        'philippians':'PHP','phil':'PHP','php':'PHP',
+        'colossians':'COL','col':'COL',
+        '1 thessalonians':'1TH','1thessalonians':'1TH','1 thess':'1TH','1thes':'1TH','1th':'1TH',
+        '2 thessalonians':'2TH','2thessalonians':'2TH','2 thess':'2TH','2thes':'2TH','2th':'2TH',
+        '1 timothy':'1TI','1timothy':'1TI','1 tim':'1TI','1tim':'1TI','1ti':'1TI',
+        '2 timothy':'2TI','2timothy':'2TI','2 tim':'2TI','2tim':'2TI','2ti':'2TI',
+        'titus':'TIT','tit':'TIT',
+        'philemon':'PHM','phlm':'PHM','phm':'PHM',
+        'hebrews':'HEB','heb':'HEB',
+        'james':'JAS','jas':'JAS','jm':'JAS',
+        '1 peter':'1PE','1peter':'1PE','1 pet':'1PE','1pet':'1PE','1pe':'1PE',
+        '2 peter':'2PE','2peter':'2PE','2 pet':'2PE','2pet':'2PE','2pe':'2PE',
+        '1 john':'1JN','1john':'1JN','1 jn':'1JN','1jn':'1JN',
+        '2 john':'2JN','2john':'2JN','2 jn':'2JN','2jn':'2JN',
+        '3 john':'3JN','3john':'3JN','3 jn':'3JN','3jn':'3JN',
+        'jude':'JUD','jud':'JUD',
+        'revelation':'REV','revelations':'REV','rev':'REV','re':'REV'
+      };
+      const SINGLE_CHAP_BOOKS = new Set(['OBA','PHM','2JN','3JN','JUD']);
+
+      function parseRefToApiBible(refStr) {
+        const s = String(refStr || '').trim().replace(/[–—]/g, '-');
+        // Match: "1 John 3:16-18" or "Genesis 1:26-2:3" or "Psalm 23" or "Jude 14-15"
+        const m = s.match(/^([1-3]?\s*[A-Za-z][A-Za-z\s]*?)\s+(\d+)(?::(\d+))?(?:\s*-\s*(?:(\d+):)?(\d+))?$/);
+        if (!m) return null;
+        const rawBook = m[1].toLowerCase().replace(/\s+/g, ' ').trim();
+        const code = USX_BOOK_MAP[rawBook];
+        if (!code) return null;
+        const c1 = m[2], v1 = m[3], c2 = m[4], v2 = m[5];
+        if (!v1 && !c2 && !v2) {
+          return { kind: 'chapter', id: `${code}.${c1}` };
+        }
+        if (SINGLE_CHAP_BOOKS.has(code) && !v1 && v2) {
+          return { kind: 'passage', id: `${code}.1.${c1}-${code}.1.${v2}` };
+        }
+        if (v1 && !c2 && !v2) {
+          return { kind: 'passage', id: `${code}.${c1}.${v1}` };
+        }
+        if (v1 && c2 && v2) {
+          return { kind: 'passage', id: `${code}.${c1}.${v1}-${code}.${c2}.${v2}` };
+        }
+        if (v1 && !c2 && v2) {
+          return { kind: 'passage', id: `${code}.${c1}.${v1}-${code}.${c1}.${v2}` };
+        }
+        return { kind: 'chapter', id: `${code}.${c1}` };
+      }
+
+      function inferPublisherUrl(copyright, name) {
+        const hay = `${copyright || ''} ${name || ''}`.toLowerCase();
+        if (hay.includes('tyndale') || hay.includes('navpress') || hay.includes('message')) return 'https://www.tyndale.com';
+        if (hay.includes('american bible society') || hay.includes('good news') || hay.includes('cev')) return 'https://www.americanbible.org';
+        if (hay.includes('british and foreign') || hay.includes('bible society')) return 'https://www.biblesociety.org.uk';
+        return 'https://api.bible/bibles';
+      }
+
+      function makeApiBibleShortCode(b) {
+        const abbr = (b.abbreviationLocal || b.abbreviation || '').replace(/\s+/g, '').toUpperCase();
+        const nm = (b.name || '').toLowerCase();
+        if (nm.includes('the message')) return 'MSG';
+        if (nm.includes('good news')) return abbr.includes('GNB') ? 'GNB' : 'GNT';
+        return (abbr || (b.name || 'BIB').slice(0, 4)).slice(0, 6);
+      }
+
+      async function detectApiBibleTranslations() {
+        const key = (document.getElementById('setting-apibible-key')?.value || appState.settings?.apiBibleKey || '').trim();
+        const proxy = (document.getElementById('setting-apibible-proxy')?.value || appState.settings?.apiBibleProxyUrl || '').trim();
+        const box = document.getElementById('apibible-status-box');
+        if (!key) {
+          if (box) box.textContent = 'Please paste your API.Bible Starter key first.';
+          return;
+        }
+        appState.settings.apiBibleKey = key;
+        appState.settings.apiBibleProxyUrl = proxy;
+        saveState();
+
+        if (box) box.textContent = '⏳ Connecting to API.Bible & scanning your authorized Bibles...';
+        try {
+          const base = getApiBibleBaseUrl();
+          const res = await fetch(`${base}/bibles?language=eng`, {
+            headers: { 'api-key': key }
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data?.message || data?.error || `HTTP ${res.status} — check key & CORS/proxy.`);
+          }
+          bumpApiBibleMeter();
+          const allBibles = Array.isArray(data?.data) ? data.data : [];
+
+          // Find GNT/GNB, The Message, plus any other non-open-access copyrighted Bibles picked on the key
+          const picked = [];
+          const seenIds = new Set();
+          const isOpenDupe = b => {
+            const nm = (b.name || '').toLowerCase();
+            return nm.includes('world english') || nm.includes('american standard') || nm.includes('king james (1769)') && false;
+          };
+
+          // Priority 1: Good News Translation / Good News Bible & The Message
+          const findBy = fn => allBibles.find(b => !seenIds.has(b.id) && fn(b));
+          const gnt = findBy(b => (b.name || '').toLowerCase().includes('good news') && !(b.name || '').toLowerCase().includes('sirach'));
+          const msg = findBy(b => (b.name || '').toLowerCase().includes('the message'));
+          if (gnt) { picked.push(gnt); seenIds.add(gnt.id); }
+          if (msg) { picked.push(msg); seenIds.add(msg.id); }
+
+          // Priority 2: Up to 1 additional copyrighted Bible (Starter allows 3 copyrighted licenses)
+          for (const b of allBibles) {
+            if (picked.length >= 3) break;
+            if (seenIds.has(b.id) || isOpenDupe(b)) continue;
+            const c = (b.copyright || '').toLowerCase();
+            if (c.includes('public domain') || c.includes('creative commons')) continue;
+            if ((b.name || '').toLowerCase().includes('king james')) continue;
+            picked.push(b);
+            seenIds.add(b.id);
+          }
+
+          if (!picked.length) {
+            if (box) box.innerHTML = 'Connected ✓ — no copyrighted translations detected yet. In your <strong>API.Bible Dashboard → Plan → Edit Plan → Edit Bible Licenses</strong>, add <em>Good News Translation</em> and <em>The Message</em>, then tap Auto-Detect again.';
+            return;
+          }
+
+          appState.apiBibleVersions = picked.map(b => ({
+            id: 'apib:' + b.id,
+            bibleId: b.id,
+            shortCode: makeApiBibleShortCode(b),
+            name: b.name || 'Licensed Bible',
+            copyright: b.copyright || 'Copyrighted — Used by permission via API.Bible.',
+            ipUrl: inferPublisherUrl(b.copyright, b.name),
+            type: 'apibible'
+          }));
+          // Auto-toggle newly discovered GNT/MSG pills on
+          appState.apiBibleVersions.forEach(v => {
+            if (!selectedTransIds.includes(v.id)) selectedTransIds.push(v.id);
+          });
+          saveState();
+          renderBiblePills();
+          renderCopyrightModal();
+          const summary = appState.apiBibleVersions.map(v => `<strong>${esc(v.shortCode)}</strong> (${esc(v.name)})`).join(', ');
+          if (box) box.innerHTML = `Connected ✓ (${allBibles.length} English editions on key). Active licensed pills: ${summary}.`;
+          toast(`Connected ${appState.apiBibleVersions.length} API.Bible translation(s)!`);
+          lookupScripture(currentBibleRef);
+        } catch (err) {
+          if (box) box.textContent = `⚠ Connection error: ${err.message}`;
+          toast('API.Bible connection failed — check key.');
+        }
+      }
+
+      async function fetchApiBiblePassage(t, refStr) {
+        const key = (appState.settings?.apiBibleKey || '').trim();
+        if (!key) {
+          return { text: 'Add your free API.Bible Starter key in Settings (⚙) to load this licensed translation.', outRef: refStr, found: false, copyright: t.copyright, fumsToken: '' };
+        }
+        const parsed = parseRefToApiBible(refStr);
+        if (!parsed) {
+          return { text: `Could not map "${refStr}" to a canonical book reference for ${t.shortCode}. Try e.g. "Psalm 23:1-3", "Romans 8:28", or "John 3:16-17".`, outRef: refStr, found: false, copyright: t.copyright, fumsToken: '' };
+        }
+        const ck = `${t.bibleId}::${parsed.id}`;
+        const existing = apiBibleCache[ck];
+        if (existing && (Date.now() - existing.cachedAt) <= APIBIBLE_MAX_AGE_MS) {
+          reportFumsView(existing.fumsToken);
+          return { text: existing.text, outRef: existing.ref, found: true, copyright: existing.copyright || t.copyright, fumsToken: existing.fumsToken };
+        }
+        try {
+          const base = getApiBibleBaseUrl();
+          const path = parsed.kind === 'chapter'
+            ? `/bibles/${encodeURIComponent(t.bibleId)}/chapters/${encodeURIComponent(parsed.id)}?content-type=text&include-verse-numbers=true&include-verse-spans=false`
+            : `/bibles/${encodeURIComponent(t.bibleId)}/passages/${encodeURIComponent(parsed.id)}?content-type=text&include-verse-numbers=true&include-verse-spans=false`;
+          const res = await fetch(`${base}${path}`, { headers: { 'api-key': key } });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (res.status === 429) throw new Error('Monthly Starter limit (5,000 calls) reached.');
+            throw new Error(d?.message || `HTTP ${res.status}`);
+          }
+          bumpApiBibleMeter();
+          const obj = d?.data || {};
+          const text = String(obj.content || '').replace(/\s+/g, ' ').trim();
+          const outRef = obj.reference || refStr;
+          const copyright = obj.copyright || t.copyright;
+          const fumsToken = d?.meta?.fumsToken || '';
+          if (!text) {
+            return { text: `Passage "${refStr}" was not returned by ${t.shortCode}.`, outRef, found: false, copyright, fumsToken: '' };
+          }
+          apiBibleCache[ck] = { text, ref: outRef, copyright, fumsToken, cachedAt: Date.now() };
+          saveApiBibleCache();
+          reportFumsView(fumsToken);
+          updateApiBibleMeterUI();
+          return { text, outRef, found: true, copyright, fumsToken };
+        } catch (err) {
+          return { text: `API.Bible (${t.shortCode}): ${err.message}`, outRef: refStr, found: false, copyright: t.copyright, fumsToken: '' };
+        }
+      }
+
+      function renderCopyrightModal() {
+        const list = document.getElementById('copyright-translations-list');
+        if (!list) return;
+        const vers = appState.apiBibleVersions || [];
+        if (!vers.length) {
+          list.innerHTML = `<div class="copyright-item"><strong>No Copyrighted Editions Connected Yet</strong><br />Add your free Starter key in <strong>Settings (⚙)</strong> and tap <em>Connect &amp; Auto-Detect GNT + MSG</em>. Typical Starter credits:<br />&bull; <strong>GNT</strong> — Good News Translation, American Bible Society (<a href="https://www.americanbible.org" target="_blank" rel="noopener">americanbible.org</a>)<br />&bull; <strong>MSG</strong> — The Message, copyright &copy; 1993, 2002, 2018 by Eugene H. Peterson, NavPress / Tyndale House Ministries (<a href="https://www.tyndale.com" target="_blank" rel="noopener">tyndale.com</a>)</div>`;
+        } else {
+          list.innerHTML = vers.map(v => `
+            <div class="copyright-item">
+              <strong>${esc(v.shortCode)} — ${esc(v.name)}</strong><br />
+              <span>${esc(v.copyright || 'Used by permission via API.Bible.')}</span><br />
+              <a href="${esc(v.ipUrl || 'https://api.bible/bibles')}" target="_blank" rel="noopener">IP Holder Website &rarr;</a>
+            </div>
+          `).join('');
+        }
+        updateApiBibleMeterUI();
+      }
+
+      function getAllBibleTranslations() {
+        return [...LIVE_TRANSLATIONS, ...(appState.apiBibleVersions || []), ...customTranslations];
+      }
+
       function renderBiblePills() {
-        const all = [...LIVE_TRANSLATIONS, ...customTranslations];
-        const html = all.map(t => `<button type="button" class="chip ${selectedTransIds.includes(t.id) ? 'active' : ''}" data-trans-id="${esc(t.id)}">${esc(t.shortCode)}</button>`).join('');
+        const all = getAllBibleTranslations();
+        const html = all.map(t => `<button type="button" class="chip ${t.type === 'apibible' ? 'chip-licensed' : ''} ${selectedTransIds.includes(t.id) ? 'active' : ''}" data-trans-id="${esc(t.id)}" title="${esc(t.name)}${t.type === 'apibible' ? ' (Licensed Text Only)' : ''}">${esc(t.shortCode)}${t.type === 'apibible' ? ' ©' : ''}</button>`).join('');
         document.getElementById('bible-trans-pills').innerHTML = html;
         document.getElementById('drawer-trans-pills').innerHTML = html;
 
@@ -3034,12 +3496,16 @@
         document.getElementById('bible-results-grid').innerHTML = loading;
         document.getElementById('drawer-bible-results').innerHTML = loading;
 
-        const all = [...LIVE_TRANSLATIONS, ...customTranslations];
+        const all = getAllBibleTranslations();
         const active = selectedTransIds.map(id => all.find(x => x.id === id)).filter(Boolean);
 
         const cards = await Promise.all(active.map(async t => {
-          let text = '', found = false, outRef = currentBibleRef;
-          if (t.type === 'custom') {
+          let text = '', found = false, outRef = currentBibleRef, copyrightLine = '', isLicensed = false;
+          if (t.type === 'apibible') {
+            isLicensed = true;
+            const r = await fetchApiBiblePassage(t, currentBibleRef);
+            text = r.text; outRef = r.outRef; found = r.found; copyrightLine = r.copyright || t.copyright || '';
+          } else if (t.type === 'custom') {
             const v = (t.verses || {})[normRef(currentBibleRef)];
             if (v) { text = v; found = true; }
             else { text = `"${currentBibleRef}" not found in ${t.name}.`; }
@@ -3065,19 +3531,24 @@
               }
             }
           }
+          const actionBtns = found ? (isLicensed ? `
+                <span class="tts-lock-pill" title="API.Bible prohibits AI/TTS conversion of copyrighted text without publisher license">🔒 Licensed Text Only</span>
+                <button type="button" class="btn btn-sm" data-check-audio-bible="${esc(t.bibleId)}" data-check-audio-label="${esc(t.shortCode)}">🎧 Check Audio</button>
+                <button type="button" class="btn btn-sm btn-gold" data-insert-scripture="${esc(outRef)} (${esc(t.shortCode)} ©) — &quot;${esc(text)}&quot;">✦ Insert</button>` : `
+                <button type="button" class="btn btn-sm" data-listen-verse-ref="${esc(outRef)} (${esc(t.shortCode)})" data-listen-verse-text="${esc(text)}">🔊 Listen HD</button>
+                <button type="button" class="btn btn-sm btn-gold" data-insert-scripture="${esc(outRef)} (${esc(t.shortCode)}) — &quot;${esc(text)}&quot;">✦ Insert into Notes</button>`) : '';
+
           return `
-            <div class="verse-card">
+            <div class="verse-card ${isLicensed ? 'licensed-card' : ''}" ${isLicensed ? 'data-tts-locked="true"' : ''}>
               <div>
                 <div class="row" style="justify-content:space-between;margin-bottom:8px;">
-                  <span style="font-size:0.72rem;font-weight:700;color:var(--gold);letter-spacing:0.08em;">${esc(t.shortCode)} • ${esc(t.name)}</span>
+                  <span style="font-size:0.72rem;font-weight:700;color:var(--gold);letter-spacing:0.08em;">${esc(t.shortCode)}${isLicensed ? ' ©' : ''} • ${esc(t.name)}</span>
                   <span style="font-size:0.74rem;color:var(--dim);">${esc(outRef)}</span>
                 </div>
                 <p class="verse-text">${esc(text)}</p>
+                ${isLicensed && copyrightLine ? `<div class="verse-copyright-note">${esc(copyrightLine)}</div>` : ''}
               </div>
-              ${found ? `<div class="row" style="justify-content:flex-end;">
-                <button type="button" class="btn btn-sm" data-listen-verse-ref="${esc(outRef)} (${esc(t.shortCode)})" data-listen-verse-text="${esc(text)}">🔊 Listen HD</button>
-                <button type="button" class="btn btn-sm btn-gold" data-insert-scripture="${esc(outRef)} (${esc(t.shortCode)}) — &quot;${esc(text)}&quot;">✦ Insert into Notes</button>
-              </div>` : ''}
+              ${found ? `<div class="row" style="justify-content:flex-end;margin-top:8px;">${actionBtns}</div>` : ''}
             </div>
           `;
         }));
@@ -4069,7 +4540,7 @@
 
         // Register Service Worker on HTTPS/localhost
         if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
-          navigator.serviceWorker.register('./sw.js?v=9').then(r => r.update?.()).catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=10').then(r => r.update?.()).catch(() => {});
         }
 
         try {
@@ -4670,6 +5141,9 @@
             document.getElementById('setting-tts-model').value = appState.settings?.geminiTtsModel || 'gemini-3.8-flash-tts';
             document.getElementById('setting-text-model').value = appState.settings?.geminiTextModel || 'gemini-3.8-flash';
             document.getElementById('setting-tts-style-preset').value = appState.settings?.geminiTtsStyle || 'Warm, reverent, unhurried Bible narrator';
+            document.getElementById('setting-apibible-key').value = appState.settings?.apiBibleKey || '';
+            document.getElementById('setting-apibible-proxy').value = appState.settings?.apiBibleProxyUrl || '';
+            updateApiBibleMeterUI();
             document.getElementById('setting-yt-key').value = appState.settings?.ytApiKey || '';
             document.getElementById('setting-openai-key').value = appState.settings?.openaiApiKey || '';
             document.getElementById('tts-preview-status').textContent = '';
@@ -4685,6 +5159,8 @@
               geminiTextModel: document.getElementById('setting-text-model').value,
               geminiVoice: document.getElementById('tts-voice-select')?.value || appState.settings?.geminiVoice || 'Gacrux',
               geminiTtsStyle: document.getElementById('setting-tts-style-preset').value,
+              apiBibleKey: document.getElementById('setting-apibible-key').value.trim(),
+              apiBibleProxyUrl: document.getElementById('setting-apibible-proxy').value.trim(),
               ytApiKey: document.getElementById('setting-yt-key').value.trim(),
               openaiApiKey: document.getElementById('setting-openai-key').value.trim()
             };
@@ -4902,7 +5378,7 @@
             if (activePdfBook) {
               startTtsOnText(activePdfBook.pages[activePdfPage - 1] || '', `${activePdfBook.title} — p.${activePdfPage}`, 'pdf');
             } else {
-              const firstVerse = document.querySelector('#bible-results-grid .verse-text')?.textContent || '';
+              const firstVerse = document.querySelector('#bible-results-grid .verse-card:not([data-tts-locked="true"]) .verse-text')?.textContent || '';
               if (firstVerse) startTtsOnText(firstVerse, currentBibleRef, 'verse');
               else toast('Lookup a passage or upload a Bible PDF first.');
             }
@@ -4930,6 +5406,10 @@
           const handleListenVerse = e => {
             const btn = e.target.closest('[data-listen-verse-text]');
             if (!btn) return;
+            if (btn.closest('[data-tts-locked="true"]')) {
+              toast('Licensed API.Bible text is locked from AI/TTS conversion.');
+              return;
+            }
             const ref = btn.getAttribute('data-listen-verse-ref') || 'Scripture';
             const txt = btn.getAttribute('data-listen-verse-text') || '';
             startTtsOnText(txt, ref, 'verse');
@@ -4937,6 +5417,51 @@
           };
           document.getElementById('tab-bible')?.addEventListener('click', handleListenVerse);
           document.getElementById('bible-drawer-backdrop')?.addEventListener('click', handleListenVerse);
+
+          // v10.0 — Check Licensed Audio Endpoint on API.Bible (text-to-speech compliant alternative)
+          const handleCheckAudioBible = async e => {
+            const btn = e.target.closest('[data-check-audio-bible]');
+            if (!btn) return;
+            const bId = btn.getAttribute('data-check-audio-bible');
+            const label = btn.getAttribute('data-check-audio-label') || 'Edition';
+            const key = (appState.settings?.apiBibleKey || '').trim();
+            if (!key) { toast('Add your API.Bible key in Settings (⚙) first.'); return; }
+            try {
+              const res = await fetch(`${getApiBibleBaseUrl()}/audio-bibles?bibleId=${encodeURIComponent(bId)}`, {
+                headers: { 'api-key': key }
+              });
+              const d = await res.json().catch(() => ({}));
+              bumpApiBibleMeter();
+              const list = Array.isArray(d?.data) ? d.data : [];
+              if (list.length) {
+                toast(`${label}: ${list.length} licensed audio edition(s) available on your key!`);
+              } else {
+                toast(`${label}: No official audio edition licensed on Starter — use KJV/WEB for HD TTS.`);
+              }
+            } catch (err) {
+              toast(`Audio check error: ${err.message}`);
+            }
+          };
+          document.getElementById('tab-bible')?.addEventListener('click', handleCheckAudioBible);
+          document.getElementById('bible-drawer-backdrop')?.addEventListener('click', handleCheckAudioBible);
+
+          // v10.0 — Settings Auto-Detect, 30-Day Cache Refresh & Copyright Modal Wiring
+          document.getElementById('btn-apibible-detect')?.addEventListener('click', detectApiBibleTranslations);
+          const clearApiCache = () => {
+            apiBibleCache = {};
+            saveApiBibleCache();
+            updateApiBibleMeterUI();
+            toast('Cleared 30-day API.Bible cache — next lookup fetches fresh.');
+          };
+          document.getElementById('btn-apibible-clear-cache')?.addEventListener('click', clearApiCache);
+          document.getElementById('btn-copyright-refresh-cache')?.addEventListener('click', () => {
+            clearApiCache();
+            lookupScripture(currentBibleRef);
+          });
+          const openCopyright = () => { renderCopyrightModal(); openModal('modal-copyright'); };
+          document.getElementById('btn-open-copyright-bible')?.addEventListener('click', openCopyright);
+          document.getElementById('btn-open-copyright-drawer')?.addEventListener('click', openCopyright);
+          renderCopyrightModal();
 
           // Initial Render
           renderActiveSermon();
